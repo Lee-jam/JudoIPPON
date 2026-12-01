@@ -184,13 +184,32 @@
   .name-in::placeholder { color: var(--text-off); }
   .name-in:focus { outline: none; border-color: var(--accent); }
   .techs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .tech { min-width: 0; padding: 2px 4px; line-height: 1.15; overflow-wrap: anywhere; }
+  .grp-row { align-items: center; }
+  .groups { display: grid; flex: 1; max-width: 300px; grid-template-columns: 0.8fr repeat(4, 1fr); gap: 4px; }
+  .groups .tech { min-height: 28px; font-size: 12px; padding: 0 2px; white-space: nowrap; }
+  /* 지금 보고 있는 기술 분류는 색을 채워, 테두리로 표시하는 고른 기술과 구분한다 */
+  .groups .tech[aria-selected="true"] { background: var(--accent); box-shadow: none; color: var(--on-accent); }
+  #specials .tech { font-size: 12.5px; word-break: keep-all; } /* 긴 이름은 낱말 사이(<wbr>)에서만 줄을 바꾼다 */
+  /* 기술 칸은 분류를 바꿔도 높이가 그대로다. 세 줄을 넘는 분류(전체)는 칸 안에서 넘기고, 아래에 더 있으면 끝을 흐리게 한다 */
+  #specials { position: relative; grid-auto-rows: 36px; height: 120px; overflow-y: auto; overscroll-behavior: contain; align-content: start; scrollbar-width: thin; }
+  #specials.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 18px), transparent); }
+  @media (min-height: 760px) { #specials { height: 204px; } }
+  .levels { display: grid; gap: 6px; }
+  .level { display: block; width: 100%; padding: 8px 12px; border-radius: 10px; text-align: left; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); transition: background 0.15s, box-shadow 0.15s; }
+  .level b { display: block; font-size: 14px; color: var(--text); }
+  .level small { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--text-sub); }
+  .level[aria-checked="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); animation: chip 0.3s var(--spring); }
+  .hgt { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+  .hgt b { min-width: 64px; text-align: center; font-size: 18px; }
+  .side .nm small { margin-left: 4px; font-size: 11px; font-weight: 600; color: var(--text-sub); }
   .tech { min-height: 36px; border-radius: 10px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); font-size: 13px; font-weight: 700; color: var(--text-sub); transition: background 0.15s, box-shadow 0.15s, color 0.15s, transform 0.1s; }
   .tech[aria-checked="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); color: var(--text); animation: chip 0.3s var(--spring); }
   .tech:active { transform: scale(0.95); }
   .tech-info { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: var(--text-sub); }
   .tech-info p { animation: fade-up 0.25s var(--ease) both; }
   .stats { display: grid; gap: 4px; }
-  .stat { display: grid; grid-template-columns: 84px 1fr 22px 46px 46px; gap: 6px; align-items: center; min-height: 36px; border-radius: 8px; }
+  .stat { display: grid; grid-template-columns: 96px 1fr 22px 46px 46px; gap: 6px; align-items: center; min-height: 36px; border-radius: 8px; }
   .stat .nm { min-width: 0; line-height: 1.25; }
   .stat .nm b { display: block; font-size: 13.5px; }
   .stat .nm small { display: block; font-size: 10.5px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -287,10 +306,11 @@
   /* 행동 고르기: 엄지가 닿는 아래쪽에 세 줄까지 */
   .cmd { flex: none; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; min-height: 216px; }
   .cmd-head { display: flex; align-items: center; gap: 8px; min-height: 34px; }
-  .cmd-head p { flex: 1; font-size: 12px; line-height: 1.4; color: var(--text-sub); }
+  .cmd-head p { flex: 1; font-size: 12px; line-height: 1.4; color: var(--text-sub); word-break: keep-all; }
   .acts { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(52px, auto); gap: 8px; }
   .act { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; padding: 6px 10px; border-radius: 12px; background: var(--panel-3); font-size: 14px; font-weight: 800; line-height: 1.25; box-shadow: var(--hl), 0 3px 0 var(--press); transition: transform 0.08s, box-shadow 0.08s, opacity 0.2s, background 0.15s; }
   .act .lbl { display: flex; align-items: center; gap: 4px; max-width: 100%; }
+  .act.mine .lbl { color: var(--accent-ink); } /* 기술 목록의 주특기. 위 안내 줄에 "주특기는 OO"라고 적는다 */
   .act small { display: block; margin-top: 2px; font-size: 11px; font-weight: 400; line-height: 1.3; color: var(--text-sub); }
   .act:active:not(:disabled) { transform: translateY(2px); box-shadow: var(--hl), 0 1px 0 var(--press); }
   .act:disabled { cursor: default; opacity: 0.4; box-shadow: none; }
@@ -307,12 +327,26 @@
     .screen { gap: 8px; }
     .fill { gap: 8px; }
     .tech { min-height: 32px; }
+    #specials { grid-auto-rows: 32px; gap: 4px; height: 104px; }
     .tech-info { min-height: 36px; font-size: 12px; margin-top: 4px; }
     .label { margin-bottom: 4px; }
     .stats { gap: 2px; }
     .stat { min-height: 32px; }
     .stat .btn { min-height: 30px; }
     .btn { min-height: 44px; }
+    /* 행동 버튼이 세 줄(안 열린 행동 포함 7개)이어도 경기 화면이 넘치지 않게 줄 높이를 줄이고, 칸 높이를 세 줄에 맞춰 둔다 */
+    .acts { grid-auto-rows: minmax(44px, auto); gap: 6px; }
+    .act { padding: 4px 8px; }
+    .cmd { min-height: 184px; }
+  }
+  /* 더 낮은 화면(아이폰 SE 사파리 약 548px, 메신저 안 브라우저): 경기 화면을 한 번 더 줄이고, 그래도 넘치면 잘리지 않게 화면을 넘겨 볼 수 있게 한다 */
+  @media (max-height: 599px) {
+    .screen { gap: 6px; overflow-y: auto; scrollbar-width: none; }
+    .screen::-webkit-scrollbar { display: none; }
+    .feed { padding: 6px 10px; }
+    .acts { grid-auto-rows: minmax(40px, auto); gap: 4px; }
+    .act { padding: 3px 8px; }
+    .cmd { min-height: 156px; gap: 4px; }
   }
 
   /* 경기 결과와 엔딩 */
@@ -457,6 +491,29 @@
     </div>
   </section>
 
+  <section id="setup" class="screen" hidden>
+    <header class="top rise">
+      <div class="ttl"><small>새로 시작</small><h2>난이도와 키</h2></div>
+      <button class="btn ghost" data-guide="career">가이드</button>
+    </header>
+    <div class="stage grow rise" style="--d: 1"><canvas id="setupStage" data-rows="38" aria-label="내 선수와 보통 키 상대"></canvas></div>
+    <div class="fill">
+      <div class="rise" style="--d: 2">
+        <p class="label"><span>난이도</span><span>컴퓨터 상대의 수준</span></p>
+        <div id="levels" class="levels" role="radiogroup" aria-label="난이도"></div>
+      </div>
+      <div class="rise" style="--d: 3">
+        <p class="label"><span>키</span><span>상대는 165~190cm</span></p>
+        <div class="hgt"><button class="tech" data-h="-5" aria-label="키 줄이기">작게</button><b id="heightVal" class="num"></b><button class="tech" data-h="5" aria-label="키 늘리기">크게</button></div>
+        <p id="heightInfo" class="tech-info"></p>
+      </div>
+    </div>
+    <div class="foot rise" style="--d: 4">
+      <button id="setupBack" class="btn">취소</button>
+      <button id="setupNext" class="btn primary">선수 만들기</button>
+    </div>
+  </section>
+
   <section id="create" class="screen" hidden>
     <header class="top rise">
       <div class="ttl">
@@ -469,7 +526,7 @@
     <div class="stage grow rise" style="--d: 1"><canvas id="createStage" data-rows="38" aria-label="주특기 시연"></canvas></div>
     <div class="fill">
       <div id="profile" class="rise" style="--d: 2">
-        <p class="label"><span>주특기</span><span id="techKind"></span></p>
+        <div class="label grp-row"><span>주특기</span><div id="groups" class="groups" role="tablist" aria-label="기술 분류"></div></div>
         <div id="specials" class="techs" role="radiogroup" aria-label="주특기"></div>
         <div id="techInfo" class="tech-info"></div>
       </div>
@@ -564,7 +621,7 @@
   const $ = (id) => document.getElementById(id);
   const KEYS = Object.keys(J.ABIL);
   const SAVE_KEY = 'judo-career-v1';
-  const SCREENS = ['title', 'create', 'week', 'match', 'result', 'ending'];
+  const SCREENS = ['title', 'setup', 'create', 'week', 'match', 'result', 'ending'];
   const EFFECT = {
     str: '무너뜨리는 세기, 방어, 되치기, 잡기 싸움(엇잡기)',
     tech: '기술 성공률과 한판 확률',
@@ -584,11 +641,16 @@
     kouchi: '상대가 뒤로 기댔을 때 소매 쪽 발목을 안쪽에서 발바닥으로 후린다. 당기며 버티는 상대에게 잘 통한다. 체력이 적게 들고 실패해도 덜 쏠리지만 한판은 드물다.',
     osoto: '상대 무게가 소매 쪽 뒤꿈치에 실렸을 때 바깥에서 다리를 건다. 밀어서 밀려나는 상대에게 잘 통한다. 한판이 가장 잘 나오지만 체력을 많이 쓰고 실패하면 크게 쏠린다.',
     okuri: '상대가 옆으로 발을 옮기는 순간 두 발을 함께 쓸어 넘긴다. 기술 대신 스피드로 건다. 체력이 적게 들고 한판이 드물다.',
+    harai: '상대 무게가 소매 쪽 발 앞으로 실렸을 때 허리를 붙이고 다리로 상대 다리를 쓸어 올린다. 상대보다 키가 클수록 잘 들어간다. 한판이 잘 나온다.',
+    sode: '두 소매를 잡고 한쪽 소매를 들어 올리며 몸을 돌려 허리로 메친다. 상대가 앞으로 쏠렸을 때 걸고, 서로 반대쪽으로 잡은 엇잡기에서 잘 들어간다. 틀어잡은 채로는 못 건다.',
+    tomoe: '앞으로 쏠리거나 밀고 들어오는 상대 배에 발을 대고 뒤로 누우며 머리 위로 넘긴다. 방어로 자세를 낮춘 상대에게도 무게가 그대로 실린다. 누우면서 메치기라 실패하면 떨어져 다시 시작하고, 무게가 거의 실리지 않은 상대에게 걸면 위장 공격으로 지도를 받는다.',
+    tani: '뒤로 기대거나 뿌리치며 몸을 빼는 상대 뒤에 다리를 넣고 옆으로 누우며 뒤로 넘긴다. 손으로 다리를 잡지 않는다. 누우면서 메치기라 실패하면 떨어져 다시 시작하고, 무게가 거의 실리지 않은 상대에게 걸면 위장 공격으로 지도를 받는다.',
   };
   // 가이드에 함께 적는 일본어 이름과 공식 한국어 이름. 모두걸기의 일본어 이름은 확인하지 못해 적지 않는다.
   const TECH_ALIAS = {
     seoi: '세오이나게', uchimata: '우치마타', taiotoshi: '다이오토시', sasae: '사사에쓰리코미아시', hiza: '히자구루마',
     ouchi: '오우치가리, 공식 이름 안다리후리기', kouchi: '고우치가리', osoto: '오소토가리, 공식 이름 밭다리후리기', okuri: '',
+    harai: '하라이고시', sode: '소데쓰리코미고시', tomoe: '도모에나게', tani: '다니오토시',
   };
   const KUZUSHI_DESC = { pull: '따라오면 앞으로 발을 옮기고, 버티면 뒤로 쏠린다', push: '밀리면 뒤, 버티면 앞으로 쏠린다', side: '따라오면 옆으로 발을 옮긴다' };
   const ACTION_DESC = {
@@ -638,7 +700,7 @@
   function load() {
     try {
       const c = JSON.parse(localStorage.getItem(SAVE_KEY));
-      return c && c.abil && c.week ? c : null;
+      return c && c.abil && c.week ? { height: J.HEIGHT.base, level: 'normal', ...c } : null;
     } catch (e) {
       return null;
     }
@@ -715,6 +777,96 @@
     seoiT5: { turn: true, head: [18.6, 9.6], neck: [20.6, 11.4], hip: [27, 17.4], sB: [20.6, 12.6], eB: [22.6, 16.8], hB: [24.4, 19], sF: [20.8, 12.4], eF: [20.2, 17], hF: [19.6, 21.4], kB: [28.2, 23.8], fB: [29.2, 30], kF: [25.6, 23.8], fF: [25, 30] },
     // 당한 쪽, 17.2초 등으로 떨어져 머리가 건 쪽 발 앞에 온다
     seoiU5: { head: [25.2, 27.2], neck: [27.4, 27.6], hip: [36.4, 28], sB: [27.8, 27.4], eB: [31.6, 28.6], hB: [35, 29.2], sF: [28, 27], eF: [28.4, 24], hF: [28.4, 21.6], kB: [42.8, 27.6], fB: [49, 28.8], kF: [41.6, 24.6], fF: [46, 29] },
+    // 소매들어허리채기(영상): IJF 기술 사이트 Sode-tsurikomi-goshi 강의 영상 12.15~13.8초를 캡처해 두 선수 관절을 읽었다.
+    // 소매들어허리채기 영상(IJF judo.ijf.org, Sode-tsurikomi-goshi 강의 영상, video 0의 12.15~13.8초 정상 속도 시범)에서 읽은 두 선수 관절. 경기장 좌표(가운데 33, 바닥 30)
+    // 1280x720 화면에서 19.5px를 1칸으로 잡았다(받는 쪽 키 약 30칸). 거는 쪽이 영상 왼쪽에 있어 좌우를 뒤집지 않았다
+    // 거는 쪽은 받는 쪽보다 다리가 짧아(엉덩이에서 발목까지 약 255px 대 286px) 바닥에서 엉덩이까지 높이를 1.15배로 하고 몸 전체를 그만큼 올렸다.
+    // 거는 쪽 몸에 닿은 받는 쪽 손과, 거는 쪽 등에 실린 13.0~13.5초의 받는 쪽 몸도 같은 만큼 올렸다
+    // 12.15초: 잡기. 거는 쪽은 두 소매를 잡고 왼발을 상대 앞으로 내딛으며 오른발은 뒤에 남긴다. 받는 쪽은 곧게 서서 깃과 소매를 잡는다
+    sodeT1: { head: [19.9, 4.4], neck: [19.5, 6.6], hip: [18, 17.1], sB: [19.3, 7.4], eB: [20.6, 12.6], hB: [23, 10], sF: [19.2, 7.5], eF: [22.1, 11.6], hF: [24.3, 8.1], kB: [22.2, 22], fB: [22.2, 30], kF: [14.1, 22], fF: [9.4, 30] },
+    sodeU1: { head: [21.2, 2.7], neck: [20.4, 4.9], hip: [18, 15.3], sB: [20.4, 5.9], eB: [22.2, 9], hB: [26.4, 11.5], sF: [20.5, 6], eF: [22.3, 8.7], hF: [26.2, 7.2], kB: [19.4, 21.7], fB: [19.8, 30], kF: [17.9, 21.7], fF: [17.8, 30] },
+    // 12.6초: 소매 들어 돌아 들어가기. 거는 쪽은 오른손으로 상대 왼소매를 머리 위로 밀어 올리고, 등을 돌려 무릎을 깊게 굽혀 엉덩이를 상대 앞에 넣는다. 왼손은 다른 소매를 가슴 앞으로 끈다. 받는 쪽은 팔이 들린 채 곧게 서 있다
+    sodeT2: { turn: true, head: [20.9, 9.3], neck: [23.4, 10.5], hip: [24.7, 20.3], sB: [23.5, 11], eB: [21.5, 5], hB: [19.9, 1.4], sF: [23.2, 11.3], eF: [21.6, 15.8], hF: [20.2, 13], kB: [22.7, 23.6], fB: [27.5, 30], kF: [22, 24], fF: [25.5, 30] },
+    sodeU2: { head: [20.5, 1.2], neck: [21.2, 4], hip: [19.3, 15.1], sB: [21.1, 4.6], eB: [23.4, 8], hB: [26.3, 11.7], sF: [22.2, 4.5], eF: [26.1, 2.7], hF: [29.5, 1.4], kB: [19.5, 22.1], fB: [19.8, 30], kF: [18.6, 22.1], fF: [17.8, 30] },
+    // 13.0초: 싣기. 거는 쪽은 무릎을 굽힌 채 상체를 앞으로 숙이며 들어 올린 소매를 앞으로 끈다. 받는 쪽은 등 위에 엎어져 발끝만 바닥에 남는다
+    sodeT3: { turn: true, head: [19.5, 11.4], neck: [21.8, 11.7], hip: [25.4, 19.7], sB: [22.1, 12.1], eB: [16.7, 7.9], hB: [14.4, 6], sF: [22, 12.5], eF: [22.5, 17.4], hF: [20.5, 15.9], kB: [26.2, 23.7], fB: [27.7, 30], kF: [23, 23.7], fF: [25.2, 30] },
+    sodeU3: { head: [26.8, 2.1], neck: [25.4, 4.8], hip: [20.3, 13.3], sB: [25.3, 5.4], eB: [26.5, 10.4], hB: [27.2, 15.2], sF: [25.6, 5.3], eF: [30.5, 6.4], hF: [35.4, 6.7], kB: [18.6, 20], fB: [16.7, 27.1], kF: [17, 20], fF: [13.4, 27] },
+    // 13.2초: 넘기기. 거는 쪽은 허리를 숙이고 소매를 아래로 끌어내린다. 받는 쪽은 허리 위에 가로로 떠서 다리가 뒤로 들린다
+    sodeT4: { turn: true, head: [19.1, 13.6], neck: [21.2, 13.1], hip: [28.2, 17.9], sB: [21.5, 13.7], eB: [16.4, 12.3], hB: [12.4, 12.7], sF: [21.5, 13.9], eF: [22.1, 18.3], hF: [23.5, 17.1], kB: [27.8, 23.3], fB: [28.2, 30], kF: [26.2, 23.3], fF: [25.9, 30] },
+    sodeU4: { head: [33.4, 7.8], neck: [30.8, 9.1], hip: [20.5, 11.3], sB: [30.5, 9.8], eB: [27.5, 13.8], hB: [24.9, 16.9], sF: [30.6, 10], eF: [33.6, 13], hF: [36.5, 15.4], kB: [13.5, 15], fB: [7.9, 19.2], kF: [14.9, 16], fF: [10.3, 20.6] },
+    // 13.5초: 뒤집기. 거는 쪽은 숙인 채 두 손을 허리로 끌어당긴다. 받는 쪽은 머리가 거는 쪽 발 앞 바닥 가까이 내려오고 다리는 하늘로 선다
+    sodeT5: { turn: true, head: [19.7, 11.6], neck: [23.2, 13.5], hip: [29.7, 18.1], sB: [23.3, 13.9], eB: [25.3, 16.9], hB: [26.7, 15], sF: [23.1, 14.2], eF: [22.7, 17.2], hF: [23.7, 20.2], kB: [28.1, 22.6], fB: [28.7, 30], kF: [26.9, 22.6], fF: [27.5, 30] },
+    sodeU5: { head: [26.4, 25.6], neck: [26.4, 23.5], hip: [26.3, 13.1], sB: [26.5, 22.9], eB: [23.4, 23.3], hB: [20.5, 22.6], sF: [25.9, 23], eF: [23.4, 19.2], hF: [21.7, 15.1], kB: [23.9, 6], fB: [22, 0.4], kF: [18.3, 9.5], fF: [11.8, 5.3] },
+    // 13.8초: 끝. 받는 쪽은 등으로 떨어져 머리가 거는 쪽 발 앞에 오고 한쪽 무릎을 세운다. 거는 쪽은 숙인 채 오른손으로 소매를 끌어 올려 잡고 있다
+    sodeT6: { turn: true, head: [19.3, 9.7], neck: [22.6, 11.7], hip: [30, 16.9], sB: [22.7, 12.4], eB: [25.2, 16.8], hB: [26.3, 15.7], sF: [22.6, 12.5], eF: [21.3, 16], hF: [21.7, 19.6], kB: [29.5, 22.5], fB: [29.5, 30], kF: [28.3, 22.5], fF: [27.6, 30] },
+    sodeU6: { head: [20.5, 26.7], neck: [22.6, 27.4], hip: [30.3, 27.6], sB: [22.8, 27.7], eB: [28.5, 29], hB: [32.1, 29.1], sF: [22.9, 27.1], eF: [22.4, 22.6], hF: [21.7, 17.5], kB: [34.4, 23.3], fB: [40.3, 27.2], kF: [36.7, 28.3], fF: [42.8, 28.3] },
+    // 허리후리기(영상): IJF 기술 사이트 Harai-goshi 강의 영상 88.6~90.4초를 캡처해 두 선수 관절을 읽었다. 쓸어 올리는 다리가 특징이라 거는 쪽을 앞에 그린다.
+    // 허리후리기 영상(IJF judo.ijf.org, Harai-goshi 강의 영상 두 번째 비디오 88.6~90.4초)에서 읽은 두 선수 관절. 경기장 좌표(가운데 33, 바닥 30)
+    // 영상은 거는 쪽(빨간 띠)이 왼쪽이라 좌우를 뒤집지 않았다. 크기는 서 있는 사람 29칸 기준 1칸 = 15.8px(잡기, 끝), 14.6~14.8px(카메라에서 조금 먼 던지기 중간)
+    // 카메라가 두 선수를 따라 왼쪽으로 돈다(약 270px). 잡기에서 들어가기 사이에 두 선수가 함께 왼쪽으로 끌려간 만큼은 빼서 받는 쪽은 제자리에 두고 거는 쪽이 들어오게 했다
+    // 들어가기부터는 카메라 이동을 매트 이음매로 재어 빼서 거는 쪽 디딤발이 x 30 근처에 머문다. 쓸어 올리는 다리는 화면에서 짧아 보여 엉덩이에서 14.3칸으로 늘렸다
+    // 88.6초: 잡기. 거는 쪽은 화면 쪽 손으로 깃을, 안쪽 손으로 소매를 잡고 마주 선다. 받는 쪽은 화면 쪽 손으로 소매 끝을, 안쪽 손으로 깃을 잡고 한 발을 내딛는다
+    haraiT1: { head: [19.4, 4], neck: [19.2, 6.3], hip: [18.1, 15.8], sB: [19, 6.9], eB: [21.7, 10.9], hB: [26.1, 12.1], sF: [19.2, 7], eF: [21.9, 11], hF: [26.2, 10.6], kB: [16.4, 22.7], fB: [14.5, 30], kF: [19.9, 22.8], fF: [20.6, 30] },
+    haraiU1: { head: [18.3, 4.5], neck: [18.3, 6.7], hip: [18.1, 16.2], sB: [18.3, 7.3], eB: [21.7, 10.7], hB: [25.4, 8.5], sF: [18.5, 7.3], eF: [18.4, 12.2], hF: [22.4, 11.6], kB: [17.1, 22.7], fB: [15.2, 30], kF: [21.8, 22.2], fF: [24.2, 29.1] },
+    // 89.3초: 돌아 들어가기. 거는 쪽은 반 바퀴 돌아 등과 허리를 받는 쪽 앞에 붙이고 무릎을 굽힌다. 당기는 손은 소매를 얼굴 앞으로 끌어 올리고 깃 잡은 팔은 어깨 너머로 등을 감는다. 받는 쪽은 끌려 나와 앞으로 숙이고 발끝으로 선다
+    haraiT2: { turn: true, head: [15.8, 6.2], neck: [17.8, 8.1], hip: [21.2, 17.2], sB: [18.2, 8.6], eB: [23.8, 4.9], hB: [25.6, 7.6], sF: [17.5, 8.9], eF: [12.8, 9.1], hF: [17.8, 7.4], kB: [21.7, 23.4], fB: [24.2, 29.2], kF: [18.8, 23.4], fF: [21, 30] },
+    haraiU2: { head: [26, 5.1], neck: [24.1, 7], hip: [20.4, 15.9], sB: [24, 7.5], eB: [27, 7.3], hB: [30.4, 7.8], sF: [23.8, 7.5], eF: [23.1, 10.5], hF: [25, 12], kB: [18.1, 22.8], fB: [15.6, 29.2], kF: [18.5, 22.7], fF: [16.2, 29.1] },
+    // 89.5초: 싣기. 거는 쪽은 상체를 숙여 받는 쪽을 허리에 싣고, 디딤다리 하나로 서서 다른 다리를 뒤로 들어 올리기 시작한다. 받는 쪽은 등 위로 기울며 두 발이 막 뜬다
+    haraiT3: { turn: true, head: [12.8, 12.1], neck: [15, 13.4], hip: [20.8, 16.8], sB: [15.5, 13.6], eB: [16.7, 7.1], hB: [19.1, 9.7], sF: [15.1, 13.9], eF: [15, 16.4], hF: [13.6, 17.7], kB: [27.3, 19.9], fB: [33.1, 23.2], kF: [21.1, 23.5], fF: [20.9, 30] },
+    haraiU3: { head: [33.2, 10.3], neck: [31, 10.9], hip: [22.1, 14.6], sB: [30.6, 11.2], eB: [32.5, 14.5], hB: [34, 17.3], sF: [30.8, 11], eF: [29.1, 13.6], hF: [28.2, 16], kB: [18.3, 20.3], fB: [14.9, 25.8], kF: [19.2, 20.6], fF: [17.3, 26.4] },
+    // 89.6초: 쓸어 올리기. 거는 쪽은 디딤다리로 곧게 서고 쓸어 올리는 다리를 엉덩이 높이로 뒤로 뻗어 받는 쪽 다리를 쳐 올린다. 받는 쪽은 거는 쪽 등 위에 가로로 누워 두 다리가 뒤로 뜬다
+    haraiT4: { turn: true, head: [12.8, 16], neck: [15.8, 16.4], hip: [21.5, 16.4], sB: [16, 16.6], eB: [17.5, 14.4], hB: [19.9, 13.2], sF: [15.6, 16.8], eF: [15.5, 19], hF: [16.9, 20.3], kB: [28.7, 17.5], fB: [35.4, 20.1], kF: [21.9, 23.4], fF: [21.4, 30] },
+    haraiU4: { head: [35.4, 13], neck: [32.9, 13.9], hip: [24.1, 14.8], sB: [32.5, 14.1], eB: [32.5, 17.6], hB: [31.5, 20.2], sF: [32.7, 14], eF: [30.9, 8.9], hF: [29.4, 11.6], kB: [17.7, 15.6], fB: [10.8, 16.6], kF: [17.3, 16.1], fF: [10.1, 17.6] },
+    // 89.8초: 공중. 받는 쪽은 거꾸로 서듯 두 다리가 하늘로 솟고 머리가 거는 쪽 디딤발 앞으로 떨어진다. 거는 쪽은 뻗은 다리를 그대로 두고 소매를 끌어내린다
+    haraiT5: { turn: true, head: [14.1, 13.8], neck: [16.3, 15.8], hip: [21.9, 16.5], sB: [16.5, 16], eB: [18.8, 18.9], hB: [18.5, 20.2], sF: [16.1, 16.3], eF: [14.8, 18.2], hF: [14.4, 16.7], kB: [29.2, 17], fB: [35.9, 19], kF: [22.1, 23.9], fF: [21.4, 30] },
+    // 받는 쪽 89.8초는 영상처럼 머리가 바로 아래, 두 다리가 하늘로 곧게 선 수직으로 고쳤다. 영상에서 읽은 그대로는 몸이 35도 기울어 가슴이 바닥을 보아, 배로 떨어지는 것처럼 보였다(사용자 지적, 2026-12-01)
+    haraiU5: { head: [27.3, 28.2], neck: [27.2, 24.2], hip: [27, 15.6], sB: [27.2, 24.6], eB: [29.5, 22.5], hB: [31, 20.5], sF: [27.2, 25], eF: [29.8, 27.5], hF: [31.5, 27.5], kB: [26.5, 8.2], fB: [26, 0.8], kF: [27.7, 8.5], fF: [28.4, 1.4] },
+    // 90.4초: 끝. 받는 쪽은 등으로 떨어져 다리를 왼쪽으로 뻗고 무릎을 세운다. 머리는 거는 쪽 발 뒤에 있다. 거는 쪽은 두 발로 서서 숙인 채 소매를 잡고 있다
+    haraiT6: { turn: true, head: [14.6, 12.9], neck: [17, 13.4], hip: [23.3, 18], sB: [17.1, 13.6], eB: [18.6, 17.3], hB: [19.2, 20.2], sF: [16.9, 13.7], eF: [17.3, 16.4], hF: [18.1, 20], kB: [23.8, 24.3], fB: [23, 30], kF: [22.8, 24.3], fF: [23.7, 30] },
+    haraiU6: { head: [21.4, 28.6], neck: [23.3, 28.6], hip: [31.9, 28.6], sB: [23.6, 28.5], eB: [26.2, 24.3], hB: [28.5, 20], sF: [23.5, 28.7], eF: [26.2, 29.1], hF: [28.7, 29.4], kB: [38.8, 25.6], fB: [45.7, 30], kF: [37.6, 25.3], fF: [44, 30] },
+    // 오금대떨어뜨리기(영상): IJF 기술 사이트 Tani-otoshi 강의 영상 35.0~38.2초를 캡처해 두 선수 관절을 읽었다. 거는 쪽이 받는 쪽 뒤로 들어가 주저앉으므로 받는 쪽을 앞에 그린다.
+    // 오금대떨어뜨리기 영상(IJF judo.ijf.org, Tani-otoshi 강의 영상 37.0~38.2초, 35.0초 잡기)에서 읽은 두 선수 관절. 경기장 좌표(가운데 33, 바닥 30)
+    // 영상 0번(이 쪽에는 영상이 하나뿐), 960x540에서 16.4 px가 1칸, 잡기 때 두 엉덩이 가운데(px 500)를 x 33에 맞춤. 거는 쪽(빨간 띠)이 왼쪽이라 좌우 반전 없음
+    // 거는 쪽은 받는 쪽 옆을 돌아 등 뒤로 들어가 왼쪽을 보고 주저앉으므로 3번부터 turn: true. 돌아선 뒤 F는 왼쪽 팔다리다
+    // 4, 5번은 몸통이 카메라 쪽으로 기울어 짧게 보이므로, 엉덩이와 머리 방향은 영상대로 두고 몸통 길이는 게임 뼈 길이에 맞춰 폈다
+    // 35.0초: 잡기. 거는 쪽은 오른손으로 깃, 왼손으로 소매를 잡고 곧게 선다. 받는 쪽도 깃과 소매를 잡고 서 있다
+    taniT1: { head: [19.1, 4.5], neck: [18.9, 6.5], hip: [18.3, 15.5], sB: [18.8, 7.4], eB: [21.9, 12.6], hB: [26.4, 11.1], sF: [19, 7.2], eF: [22.8, 8.7], hF: [27.2, 7.6], kB: [17.5, 22.9], fB: [17, 30], kF: [18.8, 22.8], fF: [18.9, 30] },
+    taniU1: { head: [19.2, 3.2], neck: [19, 5.4], hip: [18.1, 15.2], sB: [19.1, 6.3], eB: [21.1, 11], hB: [26.9, 9.3], sF: [18.9, 6.2], eF: [21, 11.6], hF: [24.2, 10.4], kB: [16.6, 22.7], fB: [15.6, 30], kF: [18.4, 22.8], fF: [18.5, 30] },
+    // 37.0초: 들어가기. 거는 쪽은 오른발을 받는 쪽 발 옆까지 내딛고 머리를 상대 가슴에 붙인다. 받는 쪽은 끌려 나오며 한 걸음 앞으로 온다
+    taniT2: { head: [21.3, 6.2], neck: [20.8, 8.4], hip: [19.7, 17.3], sB: [20.6, 9], eB: [22.8, 12.3], hB: [26.1, 11.7], sF: [21, 9], eF: [22.2, 10.2], hF: [24.3, 6.5], kB: [16.9, 24.5], fB: [15.8, 30], kF: [20.3, 23.6], fF: [21.9, 30] },
+    taniU2: { head: [25, 3], neck: [24.2, 5.2], hip: [22.7, 14.6], sB: [24, 6.1], eB: [20.6, 9.9], hB: [26.7, 8.4], sF: [24.4, 6], eF: [25.8, 11.7], hF: [27.7, 12.7], kB: [20, 22.7], fB: [18.9, 30], kF: [22, 22.8], fF: [21.6, 30] },
+    // 37.6초: 다리 넣기. 거는 쪽은 받는 쪽 등 뒤에서 오른 무릎을 꿇으며 왼다리를 두 발뒤꿈치 뒤로 뻗는다. 오른손은 상대 오른 소매, 왼손은 등. 받는 쪽은 아직 서 있다
+    taniT3: { turn: true, head: [26.4, 12.4], neck: [26.3, 14.5], hip: [26.5, 23.5], sB: [26.3, 14.8], eB: [28.8, 15.6], hB: [24.6, 12], sF: [25.9, 14.8], eF: [24, 17.2], hF: [22.6, 14.3], kB: [21.6, 29.6], fB: [28.9, 30], kF: [20.5, 26.5], fF: [14.1, 30] },
+    taniU3: { head: [28.5, 3.5], neck: [27.8, 6], hip: [27.2, 14.8], sB: [25.8, 6.7], eB: [23.6, 10.6], hB: [23.2, 15.8], sF: [29.5, 6.8], eF: [30.5, 10.5], hF: [30.2, 14], kB: [25.3, 22.6], fB: [24.4, 30], kF: [28.1, 22.6], fF: [27.7, 30] },
+    // 37.8초: 주저앉기. 거는 쪽은 엉덩이를 바닥에 대고 뒤로 기대며 깃과 소매를 끌어내린다. 받는 쪽은 발이 걸려 앞으로 미끄러지고 상체가 뒤로 젖혀진다
+    taniT4: { turn: true, head: [33.1, 17], neck: [29.9, 20.8], hip: [24.4, 27.4], sB: [29.8, 21.2], eB: [31.4, 17.6], hB: [29.4, 14], sF: [29.6, 21.4], eF: [27, 18.6], hF: [28.6, 15], kB: [19.8, 23.2], fB: [18.5, 30], kF: [17, 28.6], fF: [10, 30] },
+    taniU4: { head: [19.6, 7], neck: [21.8, 11.1], hip: [28.4, 16.6], sB: [22, 11.6], eB: [18.8, 14], hB: [19, 18.6], sF: [22, 11.8], eF: [20, 15.6], hF: [19.8, 19.6], kB: [26.6, 23.4], fB: [27.5, 30], kF: [31.6, 23.2], fF: [33.5, 30] },
+    // 38.0초: 넘기기. 거는 쪽은 등을 대고 누워 두 손으로 끌어당긴다. 받는 쪽은 뒤로 넘어가 머리가 거는 쪽 머리 옆으로 내려오고 두 다리가 공중으로 뜬다
+    taniT5: { turn: true, head: [37.1, 24.5], neck: [32.4, 26.2], hip: [24, 28], sB: [32.3, 26.4], eB: [33.8, 23], hB: [33.6, 20.2], sF: [32.2, 26.6], eF: [31, 22.6], hF: [32, 19.6], kB: [18.2, 22.8], fB: [14.9, 30], kF: [16.6, 28.8], fF: [9.4, 30] },
+    taniU5: { head: [11.5, 23.2], neck: [15.7, 20.6], hip: [23.5, 17], sB: [16, 20.4], eB: [13.8, 23.4], hB: [15.4, 24.6], sF: [15.8, 20.8], eF: [16.4, 24.2], hF: [16.6, 25.2], kB: [28.4, 11.8], fB: [33.2, 7], kF: [29.4, 13], fF: [34.4, 8.8] },
+    // 38.2초: 끝. 받는 쪽은 등으로 떨어져 두 다리를 하늘로 든다. 거는 쪽은 그 옆에 등을 대고 누워 무릎을 세우고 소매를 잡고 있다
+    taniT6: { turn: true, head: [36.9, 27], neck: [32, 27.6], hip: [23.4, 28.2], sB: [31.9, 27.7], eB: [34, 25], hB: [35.6, 25], sF: [31.8, 27.8], eF: [29.4, 25.4], hF: [32, 23.4], kB: [18.2, 23.4], fB: [13.4, 30], kF: [16, 28.5], fF: [8.6, 30] },
+    taniU6: { head: [4.5, 27.2], neck: [9.4, 27.6], hip: [18, 28], sB: [9.6, 27.4], eB: [11.8, 29], hB: [15.4, 29.6], sF: [9.4, 27.8], eF: [11, 29.6], hF: [14.4, 29.8], kB: [19, 20.4], fB: [19.8, 13.2], kF: [17.4, 20.4], fF: [17.2, 13.4] },
+    // 배대뒤치기(영상): IJF 기술 사이트 Tomoe-nage 강의 영상 32.2~34.0초를 캡처해 두 선수 관절을 읽었다(영상은 거는 쪽이 오른쪽이라 좌우를 뒤집었다). 상대 배에 댄 발이 보이게 거는 쪽을 앞에 그린다.
+    // 배대뒤치기 영상(IJF judo.ijf.org, Tomoe-nage 강의 영상 32.2~34.0초)에서 읽은 두 선수 관절. 경기장 좌표(가운데 33, 바닥 30). 960x540 화면에서 1칸 14.7px로 쟀고, 거는 쪽(빨간 띠)이 영상 오른쪽이라 좌우를 뒤집었다. 카메라가 선수를 따라 움직여서 장면마다 거는 쪽 엉덩이 자리를 따로 정했다
+    // 32.2초: 잡기. 거는 쪽은 한 손으로 상대 깃을, 다른 손으로 소매를 잡고 서 있다. 받는 쪽도 깃과 소매를 잡고 서 있다
+    tomoeT1: { head: [20.3, 5], neck: [19.7, 8], hip: [18.3, 17.2], sB: [19.1, 8.4], eB: [20.6, 12.4], hB: [26.3, 12.1], sF: [20.6, 8.1], eF: [24.7, 9.3], hF: [29.3, 8.4], kB: [17.4, 23.3], fB: [17.1, 30], kF: [21.2, 23.3], fF: [22, 30] },
+    tomoeU1: { head: [19.7, 4.7], neck: [18.7, 7.7], hip: [18.3, 17.2], sB: [19.9, 8.1], eB: [22.6, 11], hB: [26, 10.3], sF: [17.3, 8.2], eF: [18.3, 12.3], hF: [24.8, 12], kB: [21.1, 23.2], fB: [18.8, 30], kF: [16.3, 23.5], fF: [14.6, 30] },
+    // 32.9초: 거는 쪽은 두 발을 모으고 엉덩이를 뒤로 빼며 깊게 쪼그려 앉아 두 손으로 끌어당긴다. 받는 쪽은 상체가 앞으로 쏠리고 뒷발 뒤꿈치가 든다
+    tomoeT2: { head: [18.8, 13.5], neck: [17.1, 15.6], hip: [14, 23.5], sB: [17.3, 15.6], eB: [19.6, 17.6], hB: [24.4, 15.9], sF: [16.6, 15.9], eF: [18.5, 18.8], hF: [21.9, 18], kB: [21.5, 22.9], fB: [21.7, 30], kF: [22, 23.2], fF: [22.6, 30] },
+    tomoeU2: { head: [25, 7.6], neck: [23.4, 10.3], hip: [17.7, 18.3], sB: [23.1, 10.7], eB: [26, 14.4], hB: [29, 16.9], sF: [22.2, 11.1], eF: [21.9, 15], hF: [25.3, 17.6], kB: [20.2, 24.4], fB: [17.3, 30], kF: [16.6, 23.7], fF: [13.6, 28] },
+    // 33.1초: 거는 쪽은 엉덩이를 바닥에 대며 뒤로 눕고, 앞쪽 발바닥을 상대 아랫배에 댄다. 받는 쪽은 끌려 앞으로 숙이며 한 발을 거는 쪽 다리 사이로 내딛는다
+    tomoeT3: { head: [14.6, 20.8], neck: [16.8, 21.6], hip: [20, 28.6], sB: [16.9, 21.5], eB: [17.8, 18.1], hB: [21, 15.2], sF: [16.6, 21.8], eF: [19, 24.5], hF: [19.3, 20.1], kB: [26.1, 24], fB: [30.5, 30], kF: [21.4, 21.1], fF: [27.5, 19.6] },
+    tomoeU3: { head: [27, 11.3], neck: [24.9, 13.3], hip: [16.2, 17], sB: [24.4, 13.7], eB: [27, 17], hB: [29, 20.4], sF: [24.9, 14], eF: [28, 17.4], hF: [30.2, 21.1], kB: [19.6, 22.8], fB: [21.4, 30], kF: [12.4, 23], fF: [8.6, 30] },
+    // 33.3초: 거는 쪽은 등을 대고 누워 배에 댄 발로 밀어 올린다. 받는 쪽은 몸이 떠서 머리부터 거는 쪽 머리 위로 넘어가고, 한 다리만 아래로 처진다
+    tomoeT4: { head: [10.6, 27.5], neck: [13, 27], hip: [21.5, 28.4], sB: [13.7, 27], eB: [15.9, 26.7], hB: [14, 25.3], sF: [13.3, 27.4], eF: [15.7, 25.3], hF: [12.9, 23.3], kB: [27.6, 22.5], fB: [31.2, 30], kF: [19.1, 21.4], fF: [22.4, 16.6] },
+    tomoeU4: { head: [37.7, 21.6], neck: [35.3, 19.2], hip: [27.5, 13.8], sB: [33, 17.2], eB: [34.3, 21.9], hB: [36.4, 26], sF: [32.3, 17.9], eF: [31.9, 23], hF: [35, 27], kB: [21.7, 20.2], fB: [20.4, 26.4], kF: [20.7, 12.8], fF: [13.6, 11.1] },
+    // 33.5초: 거는 쪽은 배를 민 다리를 하늘로 뻗는다. 받는 쪽은 거는 쪽 머리 위에서 거꾸로 서서 다리가 하늘로 가고 한 팔을 벌린다
+    tomoeT5: { head: [12.5, 29.3], neck: [14.3, 28.4], hip: [23.5, 28.4], sB: [14.7, 28.3], eB: [14, 26.5], hB: [12.6, 25.3], sF: [14.7, 28.1], eF: [13.3, 26.4], hF: [11.6, 24.7], kB: [29.5, 22.6], fB: [33.6, 30], kF: [21.8, 21.5], fF: [22.8, 14.6] },
+    tomoeU5: { head: [38.2, 27.9], neck: [38.8, 24.7], hip: [42.2, 16.8], sB: [39.5, 22.6], eB: [38.1, 25.7], hB: [36.4, 27.4], sF: [37.8, 22.3], eF: [34.7, 22.3], hF: [32, 22.1], kB: [33.3, 15.1], fB: [32.7, 10.2], kF: [39.5, 10.7], fF: [36.3, 4.6] },
+    // 34.0초: 받는 쪽은 거는 쪽 머리 너머에 등으로 떨어져 다리가 아직 비스듬히 떠 있고 한 팔을 든다. 거는 쪽은 누운 채 깃을 잡은 두 팔을 머리 위로 뻗고 한 다리를 든다
+    tomoeT6: { head: [13.9, 26.6], neck: [16.7, 27.2], hip: [25.5, 28.4], sB: [16.3, 27], eB: [11.9, 26.7], hB: [7.8, 26.7], sF: [16, 27.4], eF: [11.6, 27.7], hF: [6.8, 27.4], kB: [31.6, 22.8], fB: [37.1, 30], kF: [25.7, 21.7], fF: [30.5, 15.4] },
+    tomoeU6: { head: [40.9, 27.9], neck: [44.3, 27], hip: [52.9, 27.2], sB: [44.3, 26.8], eB: [48.7, 28.4], hB: [53.1, 29.3], sF: [44.9, 26.8], eF: [49.7, 26.4], hF: [51.5, 22.6], kB: [59.9, 23.6], fB: [66.5, 20.8], kF: [59.7, 24.7], fF: [66.1, 21.9] },
     // 허벅다리걸기, 건 쪽: 몸을 돌려 붙고, 쳐 올릴 다리를 상대 두 다리 사이로 넣는다
     uchiIn: { turn: true, head: [17, 8], neck: [19, 12], hip: [22, 20], sB: [19, 13], eB: [16, 15], hB: [14, 13], sF: [20, 14], eF: [17, 18], hF: [15, 17], kB: [26, 23], fB: [31, 28], kF: [19, 25], fF: [18, 30] },
     // 허벅다리걸기, 건 쪽: 한 발로 서서 상체를 깊이 숙이고, 다른 다리로 상대 허벅지 안쪽을 높이 쳐 올린다
@@ -758,7 +910,7 @@
     // 발목받치기, 건 쪽: 몸을 뒤로 젖혀 당기며, 앞발 바닥으로 상대 앞발 발목 바로 위를 막는다
     sasaeIn: { head: [13, 7], neck: [13, 12], hip: [14, 20], sB: [13, 13], eB: [18, 12], hB: [24, 11], sF: [13, 14], eF: [18, 16], hF: [24, 15], kB: [12, 25], fB: [10, 30], kF: [20, 24], fF: [27, 28] },
     // 발목받치기, 건 쪽: 막은 발은 그대로 두고 몸을 비틀며 두 손을 아래로 끌어내린다
-    sasaeTwist: { turn: true, head: [11, 9], neck: [13, 13], hip: [15, 21], sB: [13, 14], eB: [10, 17], hB: [8, 21], sF: [14, 15], eF: [11, 19], hF: [9, 23], kB: [12, 26], fB: [10, 30], kF: [21, 25], fF: [27, 29] },
+    sasaeTwist: { turn: true, head: [11, 9], neck: [13, 13], hip: [15, 21], sB: [13, 14], eB: [10, 17], hB: [8, 21], sF: [14, 15], eF: [11, 19], hF: [9, 23], kB: [12, 26], fB: [10, 30], kF: [21, 25], fF: [27, 28] },
     // 무릎대돌리기, 건 쪽: 앞발 바닥을 상대 앞 무릎에 대고 당긴다
     hizaIn: { head: [14, 6], neck: [13, 11], hip: [13, 20], sB: [13, 12], eB: [18, 11], hB: [24, 10], sF: [13, 13], eF: [18, 15], hF: [24, 14], kB: [11, 25], fB: [9, 30], kF: [21, 20], fF: [28, 24] },
     // 무릎대돌리기, 건 쪽: 무릎을 축으로 몸을 돌려 상대를 바퀴처럼 돌린다
@@ -771,6 +923,8 @@
     refPoint: { head: [17, 5], neck: [16, 10], hip: [15, 19], sB: [16, 11], eB: [15, 15], hB: [15, 19], sF: [16, 12], eF: [21, 13], hF: [26, 15], kB: [13, 25], fB: [12, 30], kF: [19, 25], fF: [21, 30] },
     // 심판, 절반: 팔을 어깨 높이로 옆으로 뻗는다
     refWaza: { head: [16, 5], neck: [16, 10], hip: [16, 19], sB: [16, 11], eB: [15, 15], hB: [15, 19], sF: [16, 12], eF: [21, 11], hF: [26, 11], kB: [14, 25], fB: [13, 30], kF: [18, 25], fF: [19, 30] },
+    // 심판, 유효: 팔을 몸에서 45도 옆으로 뻗는다(IJF SOR 4조: "raises one arm sideways with the palm of the hand facing downwards, 45 degrees from his body")
+    refYuko: { head: [16, 5], neck: [16, 10], hip: [16, 19], sB: [16, 11], eB: [15, 15], hB: [15, 19], sF: [16, 12], eF: [19.5, 15.5], hF: [22.8, 18.8], kB: [14, 25], fB: [13, 30], kF: [18, 25], fF: [19, 30] },
     // 심판, 한판: 팔을 머리 위로 높이 든다
     refIppon: { head: [16, 5], neck: [16, 10], hip: [16, 19], sB: [16, 11], eB: [15, 15], hB: [15, 19], sF: [16, 12], eF: [18, 6], hF: [19, 0], kB: [14, 25], fB: [13, 30], kF: [18, 25], fF: [19, 30] },
     // 발목받치기와 무릎대돌리기의 마무리: 상대가 떨어진 뒤 막았던 발을 내려 딛고, 돌아선 채 두 손으로 상대를 누른다
@@ -779,8 +933,22 @@
     hizaTip: { head: [31, 13], neck: [27, 14], hip: [20, 18], sB: [27, 14], eB: [31, 16], hB: [34, 18], sF: [27, 15], eF: [30, 18], hF: [33, 21], kB: [14, 20], fB: [10, 17], kF: [18, 23], fF: [21, 29] },
   };
   // 영상(IJF 강의 영상 잡기 장면)을 보고 새로 찍은 기본 자세. 두 선수 엉덩이 사이가 키의 약 0.4다. 팔꿈치와 무릎은 rig가 구한다
-  const NEW_POSES = new Set(['seoiT1', 'seoiT2', 'seoiT3', 'seoiT4', 'seoiT5', 'seoiU1', 'seoiU2', 'seoiU3', 'seoiU4', 'seoiU5', 'stance', 'grip', 'break', 'block', 'reach', 'breakUp', 'stepIn', 'read', 'ready', 'gripF', 'reachF', 'gripX', 'pull', 'push']);
+  const NEW_POSES = new Set(['tomoeT1', 'tomoeU1', 'tomoeT2', 'tomoeU2', 'tomoeT3', 'tomoeU3', 'tomoeT4', 'tomoeU4', 'tomoeT5', 'tomoeU5', 'tomoeT6', 'tomoeU6', 'taniT1', 'taniU1', 'taniT2', 'taniU2', 'taniT3', 'taniU3', 'taniT4', 'taniU4', 'taniT5', 'taniU5', 'taniT6', 'taniU6', 'haraiT1', 'haraiU1', 'haraiT2', 'haraiU2', 'haraiT3', 'haraiU3', 'haraiT4', 'haraiU4', 'haraiT5', 'haraiU5', 'haraiT6', 'haraiU6', 'sodeT1', 'sodeU1', 'sodeT2', 'sodeU2', 'sodeT3', 'sodeU3', 'sodeT4', 'sodeU4', 'sodeT5', 'sodeU5', 'sodeT6', 'sodeU6', 'seoiT1', 'seoiT2', 'seoiT3', 'seoiT4', 'seoiT5', 'seoiU1', 'seoiU2', 'seoiU3', 'seoiU4', 'seoiU5', 'stance', 'grip', 'break', 'block', 'reach', 'breakUp', 'stepIn', 'read', 'ready', 'gripF', 'reachF', 'gripX', 'pull', 'push']);
   POSES.seoiKneel = Object.fromEntries(Object.entries(POSES.kneelFwd).map(([k, v]) => [k, Array.isArray(v) ? [v[0] - 9, v[1]] : v])); // 업어치기로 떨어진 자리에서 무릎을 짚는다
+  // 소매들어허리채기(영상): IJF 기술 사이트 Sode-tsurikomi-goshi 강의 영상 12: 떨어진 자리에서 무릎 짚기 
+  POSES.sodeKneel = Object.fromEntries(Object.entries(POSES.kneelFwd).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + -14.7, v[1]] : v]));
+  POSES.sodeWin = Object.fromEntries(Object.entries(POSES.victoryFwd).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + 4, v[1]] : v]));
+  // 허리후리기(영상): IJF 기술 사이트 Harai-goshi 강의 영상 88: 떨어진 자리에서 무릎 짚기 
+  POSES.haraiKneel = Object.fromEntries(Object.entries(POSES.kneelFwd).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + -13.1, v[1]] : v]));
+  POSES.haraiWin = Object.fromEntries(Object.entries(POSES.victoryFwd).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + -2.7, v[1]] : v]));
+  // 오금대떨어뜨리기(영상): IJF 기술 사이트 Tani-otoshi 강의 영상 35: 떨어진 자리에서 무릎 짚기 
+  POSES.taniKneel = Object.fromEntries(Object.entries(POSES.kneel).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + 5, v[1]] : v]));
+  POSES.taniUp = Object.fromEntries(Object.entries(POSES.kneel).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + 10.4, v[1]] : v])); // 누웠다가 무릎을 짚고 일어난다
+  POSES.taniWin = Object.fromEntries(Object.entries(POSES.victory).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + 9.4, v[1]] : v]));
+  // 배대뒤치기(영상): IJF 기술 사이트 Tomoe-nage 강의 영상 32: 떨어진 자리에서 무릎 짚기 
+  POSES.tomoeKneel = Object.fromEntries(Object.entries(POSES.kneelFwd).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + 7.9, v[1]] : v]));
+  POSES.tomoeUp = Object.fromEntries(Object.entries(POSES.kneel).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + 12.5, v[1]] : v])); // 누웠다가 무릎을 짚고 일어난다
+  POSES.tomoeWin = Object.fromEntries(Object.entries(POSES.victory).map(([k, v]) => [k, Array.isArray(v) ? [v[0] + 11.5, v[1]] : v]));
   const STEP_POSES = new Set(['stance', 'grip', 'gripF', 'gripX', 'ready']); // 발놀림을 하는 자세
   const REAP = new Set(['ouchi', 'kouchi', 'osoto', 'okuri']); // 다리를 걸어 뒤로 넘기는 기술
   const SIDE = { right: '오른쪽', left: '왼쪽' };
@@ -790,6 +958,7 @@
   // 그래야 업힌 상대처럼 서로 맞닿은 두 자세가 어긋나지 않는다. 영상을 보고 새로 찍은 자세(NEW_POSES)는 이미 사람 비율이라 그대로 둔다.
   // 길이는 IJF 강의 영상 속 선수(키 약 29칸)에서 잰 값이다.
   const BONE = { torso: 8.6, upper: 5.0, fore: 4.6, thigh: 7.8, shin: 7.3 };
+  const BASE_BONE = BONE;
   const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
   const AIR_LIFT = 3; // 떠 있는 예전 자세를 올리는 높이. 바닥을 딛은 예전 자세가 다리를 늘렸을 때 올라간 높이의 평균쯤이다
   for (const [name, P] of Object.entries(POSES)) {
@@ -806,6 +975,19 @@
     const lift = g < 29 ? AIR_LIFT : grounded.length ? Math.max(...grounded.map((f) => P[f][1])) - 30 : low - g;
     for (const j of JOINTS) P[j] = [P[j][0], P[j][1] - lift];
     for (const f of grounded) P[f] = [P[f][0], 30]; // 바닥을 딛은 발은 바닥에 둔다(무릎은 rig가 맞춘다)
+    // 바닥을 딛은 발이 닿지 않으면 발은 찍은 자리(상대 다리 사이, 뒤꿈치 등)에 두고 몸을 그만큼 낮춘다.
+    // 짧게 찍은(굽힌) 다리를 늘리면 몸이 들려, 길게 뻗은 다리가 그 자리에 닿지 못하기 때문이다(2026-12-01 다리 모양 점검)
+    const reach = (BONE.thigh + BONE.shin) * 0.98;
+    // 많이 낮추면 뒷무릎이 바닥에 닿으므로 3칸까지만 낮추고, 그래도 닿지 않으면 몸을 그 발 쪽으로 옮긴다
+    // 무릎은 뼈대가 다시 구하므로 옮기지 않는다. 같이 옮기면 바닥에 닿아 무릎 꿇은 자세로 잘못 보인다
+    const body = JOINTS.filter((j) => !grounded.includes(j) && j[0] !== 'k');
+    const sink = Math.min(3, Math.max(0, ...grounded.map((f) => { const dx = Math.abs(P[f][0] - P.hip[0]); return dx < reach ? 30 - Math.sqrt(reach * reach - dx * dx) - P.hip[1] : 3; })));
+    if (sink > 0) for (const j of body) P[j] = [P[j][0], P[j][1] + sink];
+    for (const f of grounded) {
+      const ok = Math.sqrt(Math.max(0, reach * reach - (30 - P.hip[1]) ** 2));
+      const dx = P[f][0] - P.hip[0];
+      if (Math.abs(dx) > ok) for (const j of body) P[j] = [P[j][0] + Math.sign(dx) * (Math.abs(dx) - ok), P[j][1]];
+    }
   }
 
   // 뼈대. 뼈 길이는 늘 같고, 무릎과 팔꿈치는 사람처럼 한쪽으로만 굽는다.
@@ -825,7 +1007,9 @@
     const h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
     return [a[0] + u[0] * x + u[1] * side * h, a[1] + u[1] * x - u[0] * side * h];
   };
-  function rig(P) {
+  // sc: 키에 따른 크기 배율. 뼈 길이와 어깨 위치를 함께 늘린다
+  function rig(P, sc = 1) {
+    const BONE = sc === 1 ? BASE_BONE : Object.fromEntries(Object.entries(BASE_BONE).map(([k, v]) => [k, v * sc]));
     const f = P.turn ? -1 : 1;
     const hip = [...P.hip];
     let [ux, uy] = [P.neck[0] - hip[0], P.neck[1] - hip[1]];
@@ -834,11 +1018,11 @@
     const neck = [hip[0] + ux * BONE.torso, hip[1] + uy * BONE.torso];
     const hd = [P.head[0] - P.neck[0], P.head[1] - P.neck[1]];
     const hl = Math.hypot(hd[0], hd[1]) || 1;
-    const O = { turn: P.turn, hip, neck, head: [neck[0] + (hd[0] / hl) * 5, neck[1] + (hd[1] / hl) * 5] };
+    const O = { turn: P.turn, hip, neck, head: [neck[0] + (hd[0] / hl) * 5 * sc, neck[1] + (hd[1] / hl) * 5 * sc] };
     // 몸을 돌리는 중(spread)에는 앞을 보는 순간 두 어깨가 좌우로 벌어진다
-    const sp = (P.spread || 0) * 1.8;
-    O.sB = [neck[0] - ux - sp, neck[1] - uy];
-    O.sF = [neck[0] - ux * 1.5 + sp, neck[1] - uy * 1.5];
+    const sp = (P.spread || 0) * 1.8 * sc;
+    O.sB = [neck[0] - ux * sc - sp, neck[1] - uy * sc];
+    O.sF = [neck[0] - ux * 1.5 * sc + sp, neck[1] - uy * 1.5 * sc];
     const leg = BONE.thigh + BONE.shin - 0.01;
     for (const s of ['B', 'F']) {
       // 팔: 손이 닿지 않으면 손을 어깨 쪽으로 당긴다. 팔꿈치는 아래팔이 위팔 앞쪽으로 접히는 쪽으로 굽는다
@@ -865,7 +1049,7 @@
       const hipAngle = (k) => Math.atan2(-f * (-ux * (k[1] - hip[1]) + uy * (k[0] - hip[0])), -ux * (k[0] - hip[0]) - uy * (k[1] - hip[1]));
       // 바닥을 딛은 다리가 HIP_BACK 넘게 뒤로 젖혀지면 발을 바닥에 둔 채 앞으로 옮긴다
       // 몸이 서 있을 때만(목이 엉덩이보다 위), 다리가 닿는 거리 안에서 옮긴다
-      for (let i = 0; ft[1] >= 29 && uy < -0.5 && i < 10 && hipAngle(kn) < -HIP_BACK && dist(hip, [ft[0] + f * 0.5, ft[1]]) < leg; i++) {
+      for (let i = 0; ft[1] >= 29 && uy < -0.5 && i < 24 && hipAngle(kn) < -HIP_BACK && dist(hip, [ft[0] + f * 0.5, ft[1]]) < leg; i++) {
         ft = [ft[0] + f * 0.5, ft[1]];
         kn = bend(hip, ft, BONE.thigh, BONE.shin, f);
       }
@@ -892,6 +1076,19 @@
   const bForward = (name) => POSES[name].fB[0] > POSES[name].fF[0];
   for (const name of Object.keys(POSES)) POSES[name] = rig(POSES[name]);
 
+  // 유효로 떨어진 자세. IJF SOR 15조의 유효(한쪽 엉덩이와 손이나 팔꿈치로 착지)를 옮겼다.
+  // 등으로 누운 자세에서 엉덩이를 매트에 둔 채 상체를 40도 세우고, 머리 쪽 손은 뒤로 매트를 짚고 다른 손은 엉덩이 옆을 짚는다.
+  // 발은 앞으로 내밀고 한쪽 무릎을 세운다. 영상으로 찍은 자세가 아니라 게임에서 정한 자세다. 누운 자세는 모두 머리가 엉덩이 뒤쪽(x가 작은 쪽)에 있다.
+  const YUKO_TILT = (40 * Math.PI) / 180;
+  function sitUp(L) {
+    const hip = [L.hip[0], 27.5];
+    const at = (dx, dy) => [hip[0] + dx, hip[1] + dy];
+    const [c, s] = [Math.cos(YUKO_TILT), Math.sin(YUKO_TILT)];
+    const neck = at(-c * BASE_BONE.torso, -s * BASE_BONE.torso);
+    const head = [neck[0] - 5 * Math.cos(YUKO_TILT + 0.35), neck[1] - 5 * Math.sin(YUKO_TILT + 0.35)]; // 턱을 당겨 머리는 몸통보다 조금 더 선다
+    return rig({ hip, neck, head, sB: neck, sF: neck, eB: neck, eF: neck, hB: at(-10, 2.1), hF: at(-1, 2.1), kB: at(6, -4), kF: at(6, -4), fB: at(9, 2.5), fF: at(13, 2.5) });
+  }
+
   // 행동별 연출. [자세, 걸리는 ms] 순서로 이어 그린다. base는 턴이 끝난 뒤 돌아갈 자세다.
   const SEQ = {
     grip: [['reach', 160], ['grip', 160], ['base', 260]],
@@ -907,12 +1104,52 @@
   const COUNTER_HIT = [['block', 140], ['stepIn', 140], ['throw', 200], ['throw', 600], ['base', 300]];
   const FALL = [['stance', 260], ['tiltBack', 140], ['air', 140], ['fallen', 110]];
   const GET_UP = [['fallen', 500], ['kneel', 350], ['base', 350]];
-  const LYING = new Set(['fallen', 'fallenFwd', 'seoiU5']);
+  const LYING = new Set(['tomoeU6', 'taniU6', 'haraiU6', 'sodeU6', 'fallen', 'fallenFwd', 'seoiU5']);
   // 기술별 모션. 없는 기술은 위의 공통 모션을 쓴다.
+  // 유효면 넘어지는 동작의 마지막(누운 자세)을 앉은 자세로 바꾼다. 일어나기와 경기가 끝났을 때 자세도 그 자세로 시작한다
+  const yukoFall = (fall) => [...fall.slice(0, -1), [fall[fall.length - 1][0] + 'Yuko', fall[fall.length - 1][1]]];
   // try: 걸었지만 들어가지 않음, hit: 들어갔을 때 건 쪽, fall: 메쳐진 쪽, getUp: 일어나기, lying: 경기가 끝났을 때 누운 자세.
   // win: 이 기술로 이겼을 때 건 쪽의 마지막 자세. over: 메쳐진 쪽이 건 쪽 몸 위로 넘어가서 앞에 그린다.
   // 두 선수의 모션은 같은 시각에 맞물리도록 시간을 맞췄다.
   const MOTION = {
+    // 배대뒤치기(영상): IJF 기술 사이트 Tomoe-nage 강의 영상 32.2~34.0초를 캡처해 두 선수 관절을 읽었다(영상은 거는 쪽이 오른쪽이라 좌우를 뒤집었다). 상대 배에 댄 발이 보이게 거는 쪽을 앞에 그린다.
+    tomoe: {
+      try: [['tomoeT1', 150], ['tomoeT2', 180], ['tomoeT1', 160], ['base', 240]],
+      hit: [['tomoeT1', 160], ['tomoeT2', 180], ['tomoeT3', 120], ['tomoeT4', 100], ['tomoeT5', 90], ['tomoeT6', 90], ['tomoeT6', 450], ['tomoeUp', 300], ['base', 300]],
+      fall: [['tomoeU1', 160], ['tomoeU2', 180], ['tomoeU3', 120], ['tomoeU4', 100], ['tomoeU5', 90], ['tomoeU6', 90]],
+      getUp: [['tomoeU6', 500], ['tomoeKneel', 350], ['base', 350]],
+      lying: 'tomoeU6',
+      win: 'tomoeWin',
+    },
+    // 오금대떨어뜨리기(영상): IJF 기술 사이트 Tani-otoshi 강의 영상 35.0~38.2초를 캡처해 두 선수 관절을 읽었다. 거는 쪽이 받는 쪽 뒤로 들어가 주저앉으므로 받는 쪽을 앞에 그린다.
+    tani: {
+      try: [['taniT1', 150], ['taniT2', 180], ['taniT1', 160], ['base', 240]],
+      hit: [['taniT1', 160], ['taniT2', 180], ['taniT3', 120], ['taniT4', 100], ['taniT5', 90], ['taniT6', 90], ['taniT6', 450], ['taniUp', 300], ['base', 300]],
+      fall: [['taniU1', 160], ['taniU2', 180], ['taniU3', 120], ['taniU4', 100], ['taniU5', 90], ['taniU6', 90]],
+      getUp: [['taniU6', 500], ['taniKneel', 350], ['base', 350]],
+      lying: 'taniU6',
+      win: 'taniWin',
+      over: true,
+    },
+    // 허리후리기(영상): IJF 기술 사이트 Harai-goshi 강의 영상 88.6~90.4초를 캡처해 두 선수 관절을 읽었다. 쓸어 올리는 다리가 특징이라 거는 쪽을 앞에 그린다.
+    harai: {
+      try: [['haraiT1', 150], ['haraiT2', 180], ['haraiT1', 160], ['base', 240]],
+      hit: [['haraiT1', 160], ['haraiT2', 180], ['haraiT3', 120], ['haraiT4', 100], ['haraiT5', 90], ['haraiT6', 90], ['haraiT6', 500], ['base', 300]],
+      fall: [['haraiU1', 160], ['haraiU2', 180], ['haraiU3', 120], ['haraiU4', 100], ['haraiU5', 90], ['haraiU6', 90]],
+      getUp: [['haraiU6', 500], ['haraiKneel', 350], ['base', 350]],
+      lying: 'haraiU6',
+      win: 'haraiWin',
+    },
+    // 소매들어허리채기(영상): IJF 기술 사이트 Sode-tsurikomi-goshi 강의 영상 12.15~13.8초를 캡처해 두 선수 관절을 읽었다.
+    sode: {
+      try: [['sodeT1', 150], ['sodeT2', 180], ['sodeT1', 160], ['base', 240]],
+      hit: [['sodeT1', 160], ['sodeT2', 180], ['sodeT3', 120], ['sodeT4', 100], ['sodeT5', 90], ['sodeT6', 90], ['sodeT6', 500], ['base', 300]],
+      fall: [['sodeU1', 160], ['sodeU2', 180], ['sodeU3', 120], ['sodeU4', 100], ['sodeU5', 90], ['sodeU6', 90]],
+      getUp: [['sodeU6', 500], ['sodeKneel', 350], ['base', 350]],
+      lying: 'sodeU6',
+      win: 'sodeWin',
+      over: true,
+    },
     // 업어치기: 상대를 등에 싣고 어깨 너머로 넘긴다. 당한 쪽은 건 쪽 앞으로 떨어진다.
     seoi: {
       try: [['seoiT1', 150], ['seoiT2', 180], ['seoiT1', 160], ['base', 240]],
@@ -982,6 +1219,13 @@
       over: true,
     },
   };
+  // 넘어지는 동작마다 마지막 누운 자세의 유효 짝(이름Yuko)을 만든다.
+  // .at()과 ??=는 iOS 15.3 이하 사파리가 몰라서 스크립트 전체가 멈추므로 쓰지 않는다
+  for (const mo of [...Object.values(MOTION), { fall: FALL }]) {
+    const fall = mo.fall || FALL;
+    const lie = fall[fall.length - 1][0];
+    if (!POSES[lie + 'Yuko']) POSES[lie + 'Yuko'] = sitUp(POSES[lie]);
+  }
 
   // 기기에서 동작 줄이기를 켰으면 정지 그림만 보여 준다
   let animScale = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1;
@@ -1293,10 +1537,14 @@
   // 한 선수를 작은 버퍼에 픽셀로 그린 뒤 장면에 옮긴다.
   const K = 2;
   const BUF = { x0: -16, y0: -20, w: 100, h: 60 }; // 버퍼가 덮는 자세 좌표 범위(칸)
-  const fig = document.createElement('canvas');
-  Object.assign(fig, { width: BUF.w * K, height: BUF.h * K });
-  const figCtx = fig.getContext('2d');
-  const figImg = figCtx.createImageData(fig.width, fig.height);
+  // 아이폰 사파리(인스타그램 안 브라우저 포함)는 다른 캔버스를 drawImage로 옮기는 일을 나중에 몰아서 처리한다.
+  // 버퍼 캔버스 하나를 고쳐 가며 여러 번 옮기면 다른 선수 그림이 찍혀서(2026-12-01 테스터 화면: 흰 도복 자리에 파란 선수만 보임),
+  // 옮길 때마다 다른 캔버스를 돌려 쓴다. 픽셀은 figImg 하나에 그리고, putImageData가 그 순간의 값을 캔버스에 복사한다.
+  // ponytail: 24장. 한 프레임에 옮기는 횟수(보이는 무대 2~3개 x 심판과 두 선수의 몸, 팔 5번)보다 넉넉하다
+  const fig = { width: BUF.w * K, height: BUF.h * K };
+  const FIGS = Array.from({ length: 24 }, () => Object.assign(document.createElement('canvas'), fig));
+  let figN = 0;
+  const figImg = FIGS[0].getContext('2d').createImageData(fig.width, fig.height);
   const figPx = new Uint32Array(figImg.data.buffer);
   const packed = (name) => {
     const n = parseInt(css(name).slice(1), 16);
@@ -1367,11 +1615,11 @@
   };
 
   // layer: 'body'는 앞쪽 팔을 뺀 몸, 'arm'은 앞쪽 팔만, 없으면 전부 그린다
-  function renderFigure(P, look, layer) {
+  function renderFigure(P, look, layer, sc = 1) {
     figPx.fill(0);
     const L = LOOK_PX[look];
     const at = (j) => [(P[j][0] - BUF.x0) * K, (P[j][1] - BUF.y0) * K];
-    const u = (v) => v * K; // 칸을 도트로
+    const u = (v) => v * K * sc; // 칸을 도트로. 키가 크면 굵기도 함께 키운다
     const facing = P.turn ? -1 : 1; // 돌아선 자세는 반대쪽을 본다
     const light = unit2([facing * 0.6, -1]);
     const LINE = PX['--sprite-line'];
@@ -1512,13 +1760,16 @@
   }
 
   // 선수 한 명을 장면에 옮긴다. ctx는 칸 단위 좌표다. ox, oy는 32칸 상자의 왼쪽 위, flip이면 좌우를 뒤집는다.
-  function drawFighter(ctx, P, ox, oy, flip, look, layer) {
-    renderFigure(rig(P), look, layer);
-    figCtx.putImageData(figImg, 0, 0);
+  // sc: 키 배율. 발바닥(y 30)과 엉덩이 아래를 기준으로 자세를 키운 뒤 같은 배율의 뼈대로 그린다
+  function drawFighter(ctx, P, ox, oy, flip, look, layer, sc = 1) {
+    const Q = sc === 1 ? P : { ...Object.fromEntries(JOINTS.map((j) => [j, [P.hip[0] + (P[j][0] - P.hip[0]) * sc, 30 + (P[j][1] - 30) * sc]])), turn: P.turn, spread: P.spread };
+    renderFigure(rig(Q, sc), look, layer, sc);
+    const buf = FIGS[figN++ % FIGS.length];
+    buf.getContext('2d').putImageData(figImg, 0, 0);
     ctx.save();
     ctx.translate(flip ? ox + 32 : ox, oy);
     if (flip) ctx.scale(-1, 1);
-    ctx.drawImage(fig, BUF.x0, BUF.y0, BUF.w, BUF.h);
+    ctx.drawImage(buf, BUF.x0, BUF.y0, BUF.w, BUF.h);
     ctx.restore();
   }
 
@@ -1547,7 +1798,7 @@
     const P = anims.map((a) => sample(a, t));
     // 메치는 쪽을 앞(나중)에 그린다. 두 선수의 몸을 먼저 그리고 앞쪽 팔을 나중에 그려서, 상대 가슴의 깃을 잡은 손이 상대 몸에 가리지 않는다
     const order = anims[0].front ? [1, 0] : [0, 1];
-    for (const layer of ['body', 'arm']) for (const i of order) drawFighter(ctx, P[i], dx + (i ? 26 : 9), dy, i === 1, i ? 'blue' : 'white', layer);
+    for (const layer of ['body', 'arm']) for (const i of order) drawFighter(ctx, P[i], dx + (i ? 26 : 9), dy, i === 1, i ? 'blue' : 'white', layer, anims[i].scale || 1);
     ctx.translate(dx, dy);
     drawCards(ctx, anims, P, t);
     drawDust(ctx, anims, t);
@@ -1644,7 +1895,7 @@
   $('newGame').onclick = async () => {
     if (load() && !(await ask('저장된 선수가 지워진다. 새로 시작할까?', '새로 시작'))) return;
     clearSave();
-    openCreate();
+    openSetup();
   };
 
   // ---- 선수 만들기와 AP 보상 ----
@@ -1659,6 +1910,10 @@
     kouchi: '뒤로 기댄 상대의 발목을 후린다. 체력이 적게 든다.',
     osoto: '소매 쪽 뒤꿈치에 실린 무게를 바깥에서 건다. 한판이 가장 잘 나온다.',
     okuri: '옆으로 발을 옮기는 순간 두 발을 쓸어 넘긴다. 스피드로 건다.',
+    harai: '소매 쪽 발 앞으로 쏠린 상대를 허리에 붙여 쓸어 올린다. 키가 크면 잘 들어간다.',
+    sode: '소매를 들어 올리며 허리로 메친다. 엇잡기에서 잘 들어간다.',
+    tomoe: '앞으로 쏠린 상대 배에 발을 대고 누우며 넘긴다. 자세를 낮춘 상대에게도 통한다.',
+    tani: '뒤로 빠지는 상대 뒤에 다리를 넣고 옆으로 누우며 넘긴다.',
   };
   const EFFECT_SHORT = { str: '무너뜨리기, 방어', tech: '성공률, 한판', spd: '잡기 싸움, 빠르기', end: '경기 체력', int: '' };
 
@@ -1667,15 +1922,83 @@
   const createAnims = [makeAnim('gripF', 0), makeAnim('grip', Math.PI)];
   scenes.set($('createStage'), createAnims);
 
-  $('specials').innerHTML = TECH_KEYS.map((s) => `<button class="tech" role="radio" data-s="${s}">${J.TECHS[s].name}</button>`).join('');
+  // 기술은 전체 또는 강도관 분류(손기술, 허리기술, 발기술, 누우면서 메치기)로 보고 고른다. 처음에는 전체를 보여 주고, 이름은 가나다 순이다
+  let specGroup = 'all';
+  const BY_NAME = [...TECH_KEYS].sort((a, b) => J.TECHS[a].name.localeCompare(J.TECHS[b].name, 'ko'));
+  $('groups').innerHTML = Object.entries({ all: '전체', ...J.GROUPS }).map(([g, n]) => `<button class="tech" role="tab" data-g="${g}">${g === 'sutemi' ? '누우면서' : n}</button>`).join('');
+  // 분류를 바꿀 때만 목록을 다시 그린다. 기술을 고를 때는 표시만 바꿔서 칸 안에서 넘긴 자리가 그대로 남는다
+  function renderSpecials() {
+    document.querySelectorAll('#groups .tech').forEach((b) => b.setAttribute('aria-selected', b.dataset.g === specGroup));
+    const box = $('specials');
+    box.innerHTML = BY_NAME.filter((k) => specGroup === 'all' || J.TECHS[k].group === specGroup)
+      .map((k) => `<button class="tech" role="radio" data-s="${k}" aria-checked="${k === special}">${J.TECHS[k].name.replace(/^(소매들어|오금대)/, '$1<wbr>')}</button>`).join('');
+    box.scrollTop = 0; // 분류를 열면 늘 가나다 첫 줄부터 보여 준다
+    moreBelow();
+  }
+  const moreBelow = () => {
+    const box = $('specials');
+    box.classList.toggle('more', box.scrollTop + box.clientHeight < box.scrollHeight - 2);
+  };
+  $('specials').addEventListener('scroll', moreBelow, { passive: true });
+  $('groups').addEventListener('click', (e) => {
+    const b = e.target.closest('.tech');
+    if (!b) return;
+    specGroup = b.dataset.g;
+    renderSpecials();
+  });
+
+  // 난이도와 키. 키는 경기에서 두 선수의 키 차이로 효과가 나고, 도트도 키만큼 크거나 작게 그린다
+  const LEVEL_DESC = {
+    easy: '쉬움. 상대가 약하고, 컴퓨터가 내 수를 읽지 않는다. 잡은 뒤 3턴 안에 걸면 된다.',
+    normal: '보통. 무너진 컴퓨터는 막거나 뿌리치며 버티고, 되풀이하는 순서를 읽는다. 잡은 뒤 2턴 안에 건다.',
+    hard: '어려움. 상대 AP가 1.2배이고 순서를 더 잘 읽는다. 잡은 뒤 1턴 안에 걸어야 한다(실제 규정 45초). 읽기 힌트와 행동 설명이 없다.',
+  };
+  const HEIGHT_DESC = '상대보다 크면 틀어잡기 잡기 싸움에서 앞서고 허벅다리걸기와 허리후리기가 잘 들어가지만, 상대 업어치기에는 잘 걸린다.';
+  let level = 'normal';
+  let height = J.HEIGHT.base;
+  // 난이도와 키 화면. 무대에는 내 선수와 보통 키(175cm) 상대를 나란히 세워 키 차이를 보여 준다
+  const setupAnims = [makeAnim('ready', 0), makeAnim('ready', Math.PI)];
+  scenes.set($('setupStage'), setupAnims);
+  $('levels').innerHTML = Object.entries(J.LEVELS).map(([k, l]) => `<button class="level" role="radio" data-l="${k}"><b>${l.name}</b><small>${LEVEL_DESC[k].replace(/^[^.]+\. /, '')}</small></button>`).join('');
+  function renderSetup() {
+    document.querySelectorAll('#levels .level').forEach((b) => b.setAttribute('aria-checked', b.dataset.l === level));
+    $('heightVal').textContent = `${height}cm`;
+    document.querySelector('[data-h="-5"]').disabled = height <= J.HEIGHT.min;
+    document.querySelector('[data-h="5"]').disabled = height >= J.HEIGHT.max;
+    const diff = height - J.HEIGHT.base;
+    // 키 설명은 키가 바뀔 때만 다시 쓴다. 난이도만 고를 때 다시 쓰면 들어오는 움직임이 되풀이되어 깜빡인다
+    const hi = $('heightInfo');
+    if (hi.dataset.h !== String(height)) {
+      hi.dataset.h = height;
+      hi.innerHTML = `<p>${diff ? `보통 키 상대보다 ${Math.abs(diff)}cm ${diff > 0 ? '크다' : '작다'}. ` : ''}${HEIGHT_DESC}</p>`;
+    }
+    setupAnims[0].scale = createAnims[0].scale = height / J.HEIGHT.base;
+  }
+  function openSetup() {
+    renderSetup();
+    show('setup');
+  }
+  $('setupBack').onclick = () => showTitle();
+  $('setupNext').onclick = () => openCreate();
+  $('levels').addEventListener('click', (e) => {
+    const b = e.target.closest('.level');
+    if (!b) return;
+    level = b.dataset.l;
+    renderSetup();
+  });
+  document.querySelector('.hgt').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-h]');
+    if (!b) return;
+    height = Math.max(J.HEIGHT.min, Math.min(J.HEIGHT.max, height + Number(b.dataset.h)));
+    renderSetup();
+  });
 
   function pickSpecial(s) {
     special = s;
     document.querySelectorAll('#specials .tech').forEach((b) => b.setAttribute('aria-checked', b.dataset.s === s));
     const t = J.TECHS[s];
     const len = Math.hypot(...t.dir);
-    $('techKind').textContent = `체력 ${t.cost}, ${t.sweep ? '스피드' : '기술'}로 건다`;
-    $('techInfo').innerHTML = weightSVG(null, 2, 40, { x: t.dir[0] / len, y: t.dir[1] / len, step: !!t.sweep }) + `<p>${TECH_SUM[s]}</p>`;
+    $('techInfo').innerHTML = weightSVG(null, 2, 40, { x: t.dir[0] / len, y: t.dir[1] / len, step: !!t.sweep }) + `<p>${TECH_SUM[s]} 체력 ${t.cost}, ${t.sweep ? '스피드' : '기술'}로 건다.</p>`;
     demo(createAnims, s);
   }
   $('specials').addEventListener('click', (e) => {
@@ -1704,9 +2027,12 @@
     $('capInfo').textContent = `한 칸 최대 ${J.START_CAP}`;
     Object.assign(createAnims[0], { base: 'gripF', seq: null });
     Object.assign(createAnims[1], { base: 'grip', seq: null });
+    show('create'); // 목록 칸 크기를 재려면 화면이 보여야 한다
+    specGroup = 'all';
+    renderSpecials();
     pickSpecial(special);
+    createAnims[0].scale = height / J.HEIGHT.base;
     renderAP();
-    show('create');
   }
 
   function openReward() {
@@ -1721,6 +2047,7 @@
     $('randomBtn').hidden = true;
     $('capInfo').textContent = `최대 ${J.MAX_ABIL}`;
     createAnims.demo = null;
+    createAnims[0].scale = (career.height || J.HEIGHT.base) / J.HEIGHT.base;
     Object.assign(createAnims[0], { base: 'victory', seq: null });
     Object.assign(createAnims[1], { base: 'ready', seq: null });
     renderAP();
@@ -1778,7 +2105,7 @@
   $('confirmAP').onclick = () => {
     if (ap.mode === 'create') {
       const name = ($('nameInput').value.replace(/[<>&"'`]/g, '').trim() || '나').slice(0, 8);
-      career = J.newCareer(name, special, build);
+      career = J.newCareer(name, special, build, height, level);
     } else {
       career.abil = { ...build };
       career.ap = 0;
@@ -1820,7 +2147,7 @@
     const c = career;
     const t = J.tournamentOf(c);
     const next = J.nextTournament(c);
-    $('weekKicker').textContent = `${c.week}주차, ${c.name}`;
+    $('weekKicker').textContent = `${c.week}주차, ${c.name}, ${c.height}cm, ${J.LEVELS[c.level].name}`;
     $('weekTitle').textContent = t ? `${t.name} ${J.ROUNDS[c.round]}` : `${next.name}까지 ${next.week - c.week}주`;
     $('track').innerHTML = trackHTML(c);
     const lvl = c.fatigue < 30 ? '' : c.fatigue < 60 ? 'mid' : 'high';
@@ -1849,7 +2176,7 @@
   }
 
   function showWeek() {
-    weekAnims.forEach((a, i) => Object.assign(a, { base: i ? 'grip' : 'gripF', seq: null }));
+    weekAnims.forEach((a, i) => Object.assign(a, { base: i ? 'grip' : 'gripF', seq: null, scale: i ? 1 : career.height / J.HEIGHT.base }));
     renderWeek();
     $('toast').innerHTML = '';
     show('week');
@@ -1883,27 +2210,30 @@
   // ---- 경기 ----
   let notices = []; // 이번 턴에 알려 줄 기회와 위험
   let freshWaza = [false, false]; // 지난 턴에 절반을 얻은 선수. 점수판 숫자를 튀어 오르게 한다
+  let freshYuko = [false, false]; // 지난 턴에 유효를 얻은 선수
 
   function startMatch() {
     const t = J.tournamentOf(career);
     const op = J.opponent(career);
     m = J.newMatch(J.careerFighter(career), op);
+    m.gripLimit = J.LEVELS[career.level].grip; // 잡은 뒤 공격 제한은 경기 규칙이다. 온라인 대전은 한 값으로 고정한다
     matchLabel = `${t.name} ${J.ROUNDS[career.round]}`;
     history = [];
     lastPick = null;
     busy = false;
-    matchAnims = [0, 1].map((i) => makeAnim('ready', i * Math.PI, () => m.f[i].stamina / m.f[i].max, () => (m.engaged ? m.f[i].w : null)));
+    matchAnims = [0, 1].map((i) => ({ ...makeAnim('ready', i * Math.PI, () => m.f[i].stamina / m.f[i].max, () => (m.engaged ? m.f[i].w : null)), scale: m.f[i].height / J.HEIGHT.base }));
     // 심판은 "시작"을 선언하는 동안만 두 선수 사이 뒤쪽에 섰다가 물러난다. 그 뒤로는 선언할 때만 나타난다
     const t0 = performance.now();
     matchAnims.ref = { ...makeAnim('refStand', Math.PI / 2), since: t0, until: t0 + 1300, flips: [], x: 33 };
     freshShido = [false, false];
     freshWaza = [false, false];
+    freshYuko = [false, false];
     $('stageBox').classList.remove('cine', 'shake', 'big');
     cinema(false);
     scenes.set($('stage'), matchAnims);
     scenes.set($('resultStage'), matchAnims);
     show('match');
-    beginTurn([`${matchLabel}. 상대는 ${J.josa(op.name, '이다', '다')}. 서로 떨어져 경기를 시작한다. 먼저 잡아야 기술을 걸 수 있다.`]);
+    beginTurn([`${matchLabel}. 상대는 ${op.name}, 키 ${op.height}cm다. 서로 떨어져 경기를 시작한다. 먼저 잡아야 기술을 걸 수 있다.`]);
     callout('시작');
   }
 
@@ -1936,15 +2266,16 @@
     if (busy || !m || m.over || !J.available(m, 0).includes(act) || (opts.length && !opts.includes(o)) || (act === 'throw' && !J.techOk(m.f[0], o))) return;
     const opp = aiFirst ?? J.aiChoose(m, 1, Math.random, J.firstChooser(m) === 0 ? c : null);
     const label = m.golden ? `골든스코어 ${m.turn - J.TURNS}턴` : `${m.turn}턴`;
-    const before = { waza: m.f.map((f) => f.waza), shido: m.f.map((f) => f.shido), golden: m.golden };
+    const before = { waza: m.f.map((f) => f.waza), yuko: m.f.map((f) => f.yuko), shido: m.f.map((f) => f.shido), golden: m.golden };
     const [x, y] = [c, opp].map((s, i) => J.parse(m.f[i], s).a);
     const win = J.BEATS[x].includes(y) ? 0 : J.BEATS[y].includes(x) ? 1 : x === y && ['grip', 'throw', 'combo'].includes(x) ? 'clash' : null;
     lastPick = { acts: [c, opp], win };
     const ev = J.resolve(m, [c, opp]);
     history.push({ label, ev });
-    const scored = m.f.map((f, i) => f.waza > before.waza[i] || (m.over && m.winner === i && m.reason === '한판'));
     freshShido = m.f.map((f, i) => f.shido > before.shido[i]);
     freshWaza = m.f.map((f, i) => f.waza > before.waza[i]);
+    freshYuko = m.f.map((f, i) => f.yuko > before.yuko[i]);
+    const scored = m.f.map((f, i) => freshWaza[i] || freshYuko[i] || (m.over && m.winner === i && m.reason === '한판'));
     const wait = playTurn([c, opp], scored, before);
     // 고른 것은 바로 공개하고, 결과 문장은 동작이 끝난 뒤에 띄운다
     renderFeed([]);
@@ -1981,17 +2312,20 @@
       return p.a === 'throw' || p.a === 'combo' ? p.o : null;
     });
     let fall = null; // 메쳐진 쪽의 넘어지는 모션
+    const kind = (s) => (m.over && m.winner === s && m.reason === '한판' ? 'ippon' : freshYuko[s] ? 'yuko' : 'waza');
     acts.forEach((c, i) => {
       const [a, o] = c.split(':');
       const anim = matchAnims[i];
       const mine = MOTION[tech[i]] || {};
       const theirs = MOTION[tech[1 - i]] || {}; // 나를 메친 기술. 되치기는 공통 모션을 쓴다
       let base = restPose(i);
-      if (m.over) base = m.winner === i ? (scored[i] && mine.win) || 'victory' : scored[1 - i] ? theirs.lying || 'fallen' : 'kneel';
+      const soft = scored[1 - i] && kind(1 - i) === 'yuko';
+      if (m.over) base = m.winner === i ? (scored[i] && mine.win) || 'victory' : scored[1 - i] ? (theirs.lying || 'fallen') + (soft ? 'Yuko' : '') : 'kneel';
       let seq = SEQ[a];
       if (scored[1 - i]) {
-        fall = theirs.fall || FALL;
-        seq = m.over ? fall : [...fall, ...(theirs.getUp || GET_UP)];
+        fall = soft ? yukoFall(theirs.fall || FALL) : theirs.fall || FALL;
+        const up = theirs.getUp || GET_UP;
+        seq = m.over ? fall : [...fall, ...(soft ? [[fall[fall.length - 1][0], up[0][1]], ...up.slice(1)] : up)];
       } else if (scored[i]) seq = a === 'counter' ? COUNTER_HIT : mine.hit || THROW_HIT;
       else if (a === 'throw' && mine.try) seq = mine.try;
       // 고른 잡기, 무너뜨리기, 기술에 맞는 자세로 바꿔 그린다
@@ -2007,7 +2341,7 @@
 
     const winner = scored.indexOf(true);
     const shidoTo = [0, 1].filter((i) => m.f[i].shido > before.shido[i]);
-    if (winner >= 0) return scoreScene(now, winner, fall, acts[winner] === 'counter');
+    if (winner >= 0) return scoreScene(now, winner, fall, acts[winner] === 'counter', kind(winner));
     if (shidoTo.length) return shidoScene(now, shidoTo);
     if (m.golden && !before.golden) callout('골든스코어');
     if (m.over && m.winner !== null) refCall(now + 500, [['refWaza', m.winner]], true); // 판정으로 끝나면 이긴 쪽을 가리킨다
@@ -2050,19 +2384,19 @@
     if (!animScale) Object.assign(r, { base: last, since: 0, until: keep ? Infinity : performance.now() + 1500 });
   }
 
-  // 절반과 한판. 메쳐진 쪽이 매트에 닿는 순간 장면을 멈추고 번쩍이며 흔들린다.
+  // 유효, 절반, 한판. 메쳐진 쪽이 매트에 닿는 순간 장면을 멈추고 번쩍이며 흔들린다.
   // 한판은 그 전에 공중에 뜬 순간을 느린 화면과 확대로 보여 준다. 되치기로 낸 한판이면 "되치기"를 함께 띄운다.
-  function scoreScene(now, w, fall, counter) {
+  function scoreScene(now, w, fall, counter, kind) {
     const u = 1 - w;
-    const ippon = m.over && m.reason === '한판';
+    const ippon = kind === 'ippon';
     const land = seqMs(fall);
     const slowFrom = land - seqMs(fall.slice(-2)); // 마지막 두 동작(공중에 떠서 떨어지기까지)을 느리게
     const warp = { start: now, t1: ippon ? slowFrom : land, land, k: ippon ? 0.3 : 1, hold: ippon ? 160 : 90 };
     const lie = POSES[fall[fall.length - 1][0]];
     const at = (x) => (u ? 57 - x : 9 + x);
     const hit = at(lie.hip[0]);
-    refCall(now + land + 200, [[ippon ? 'refIppon' : 'refWaza', w]], m.over); // 매트에 닿고 멈춘 뒤 심판이 들어온다
-    const text = ippon ? '한판' : '절반';
+    refCall(now + land + 200, [[{ ippon: 'refIppon', waza: 'refWaza', yuko: 'refYuko' }[kind], w]], m.over); // 매트에 닿고 멈춘 뒤 심판이 들어온다
+    const text = { ippon: '한판', waza: '절반', yuko: '유효' }[kind];
     const sub = counter ? '되치기' : m.over && !ippon ? m.reason : '';
     if (!animScale) {
       callout(text, ippon ? 'ippon' : '', sub);
@@ -2137,11 +2471,11 @@
     const tag = f.grip ? (J.oddGrip(f) ? J.GRIPS[f.hold] : '잡기 우위') : '';
     const left = f.stamina / f.max;
     const cards = Array.from({ length: f.shido }, (_, k) => `<i${freshShido[i] && k === f.shido - 1 ? ' class="new"' : ''}></i>`).join('');
-    const idle = J.IDLE_LIMIT - f.idle;
+    const idle = J.toShido(m, i); // 공격하지 않은 턴과 잡은 뒤 공격 제한 가운데 먼저 끝나는 쪽
     return `<div class="side ${i ? 'op' : 'me'}">
-      <div class="nm"><i></i><b>${f.name}</b>${tag ? `<span class="tag">${tag}</span>` : ''}</div>
+      <div class="nm"><i></i><b>${f.name}</b><small>${f.height}cm</small>${tag ? `<span class="tag">${tag}</span>` : ''}</div>
       <div class="hp" role="img" aria-label="${f.name} 체력 ${Math.round(left * 100)}%"><i class="${left < 0.4 ? 'low' : ''}" style="width: ${left * 100}%"></i></div>
-      <div class="score"><span>절반<b class="num${freshWaza[i] ? ' pop' : ''}">${f.waza}</b></span>
+      <div class="score"><span>절반<b class="num${freshWaza[i] ? ' pop' : ''}">${f.waza}</b></span><span>유효<b class="num${freshYuko[i] ? ' pop' : ''}">${f.yuko}</b></span>
         <span class="cards" role="img" aria-label="지도 ${f.shido}개">${cards}</span>
         <span class="idle${idle <= 1 ? ' warn' : ''}">지도까지 ${idle}</span></div>
     </div>`;
@@ -2168,9 +2502,12 @@
     return `<div class="picks">${card(0)}${card(1)}</div><p class="note">${note}</p>`;
   }
 
+  // 난이도가 어려움이면 읽기 힌트와 행동 버튼 아래 설명을 감춘다
+  const hints = () => J.LEVELS[career.level].hints;
+
   // 이야기 칸: 고른 것, 결과 문장, 알림, 읽기 힌트 순서. 동작이 도는 동안에는 고른 것만 보여 준다.
   function renderFeed(events, notes = []) {
-    const done = events.length || !lastPick;
+    const done = (events.length || !lastPick) && hints();
     $('feed').innerHTML = picksHTML() + events.map((e) => `<p>${e}</p>`).join('') + notes.map((n) => `<p class="notice">${n}</p>`).join('') +
       (done ? `<p class="hint"><b>읽기 힌트</b>${J.hint(m, 0)}</p>` : '');
     $('feed').scrollTop = 0;
@@ -2204,9 +2541,13 @@
     const solo = acts.length === 1 && J.options(acts[0]).length > 0;
     const open = menu || (solo ? acts[0] : null);
     if (!open) {
+      // 지능이 모자라 아직 안 열린 행동도 흐리게 보여 준다. 몇부터 열리는지 아래 줄에 적는다
+      const locked = (a) => me.abil.int < J.UNLOCK[a] && m.engaged;
       return {
         info: '이번 턴에 할 행동을 고른다. 두 선수가 동시에 고른다.',
-        items: acts.map((a) => ({ c: J.options(a).length ? `menu:${a}` : a, label: J.NAME[a], sub: ACTION_SUB[a] })),
+        items: J.ACTIONS.filter((a) => acts.includes(a) || locked(a)).map((a) => (acts.includes(a)
+          ? { c: J.options(a).length ? `menu:${a}` : a, label: J.NAME[a], sub: ACTION_SUB[a] }
+          : { c: a, label: J.NAME[a], sub: `지능 ${J.UNLOCK[a]}부터`, off: true })),
         back: false,
       };
     }
@@ -2221,23 +2562,40 @@
       }))
       : open === 'kuzushi'
         ? J.options('kuzushi').map((o) => ({ c: `kuzushi:${o}`, label: J.KUZUSHI[o], sub: KUZUSHI_DESC[o] }))
-        : J.options('throw').map((o) => {
+        : open === 'throw'
+          ? Object.keys(J.GROUPS).map((g) => {
+            const ks = J.options('throw').filter((k) => J.TECHS[k].group === g);
+            const good = sees ? ks.filter((k) => J.techOk(me, k) && J.fitOf(me, op, k) >= 0.55).length : 0;
+            const names = ks.map((k) => J.TECHS[k].name);
+            const off = ks.every((k) => !J.techOk(me, k)); // 틀어잡은 채로는 손기술을 하나도 못 건다
+            return {
+              c: `menu:throw:${g}`,
+              label: g === 'sutemi' ? '누우면서' : J.GROUPS[g],
+              off,
+              sub: off ? '틀어잡기로는 못 건다' : good ? `잘 맞음 ${good}개` : ks.includes(me.special) ? '<span class="tag">주특기</span>' : `기술 ${names.length}개`,
+              good,
+            };
+          })
+        : J.options('throw').filter((o) => J.TECHS[o].group === open.split(':')[1]).map((o) => {
           const fit = J.fitOf(me, op, o);
           const ok = J.techOk(me, o);
           return {
             c: `throw:${o}`,
             label: J.TECHS[o].name,
-            // 지능 10 이상이면 맞는 정도만, 아니면 필요한 무게를 적는다. 틀어잡은 채로 못 거는 손기술은 끈다. 주특기는 아래 줄 앞에 표시한다
-            sub: (o === me.special ? '<span class="tag">주특기</span> ' : '') + (!ok ? '틀어잡기로는 못 건다' : sees ? fitWord(fit) : J.needText(o, me.hand)),
+            // 지능 10 이상이면 맞는 정도만, 아니면 필요한 무게를 적는다. 틀어잡은 채로 못 거는 손기술은 끈다.
+            // 주특기는 이름 색으로 표시하고 위 안내 줄에 적는다. 아래 줄에 붙이면 휴대폰 폭에서 두 줄이 되어 화면이 넘친다
+            sub: !ok ? '틀어잡기로는 못 건다' : sees ? fitWord(fit) : J.needText(o, me.hand),
+            mine: o === me.special,
             good: ok && sees && fit >= 0.55,
             off: !ok,
           };
         });
+    // 어려움은 잡기와 무너뜨리기의 요령 설명과 상대가 잡는 쪽을 감춘다. 상대 무게는 지능으로 읽는 것이라 그대로 둔다
     const info = {
-      grip: `같은 잡기는 스피드, 다른 잡기는 힘으로 다툰다. 상대는 주로 ${SIDE[op.side]}으로 잡는다.`,
-      kuzushi: '상대가 방어로 버티면 무게가 반대로 쏠린다. 이 턴에 상대가 기술을 걸면 내 힘을 이용당한다.',
-      throw: `상대 무게: ${m.engaged ? J.weightText(op.w, level) : '떨어져 있다'}.`,
-    }[open];
+      grip: hints() ? `같은 잡기는 스피드, 다른 잡기는 힘으로 다툰다. 상대는 주로 ${SIDE[op.side]}으로 잡는다.` : '잡는 방법을 고른다.',
+      kuzushi: hints() ? '상대가 방어로 버티면 무게가 반대로 쏠린다. 이 턴에 상대가 기술을 걸면 내 힘을 이용당한다.' : '무너뜨릴 방향을 고른다.',
+      throw: `상대 무게: ${m.engaged ? J.weightText(op.w, level) : '떨어져 있다'}.${open.includes(':') && J.TECHS[me.special].group === open.split(':')[1] ? ` 주특기는 ${J.TECHS[me.special].name}.` : ''}`,
+    }[open.split(':')[0]];
     return { info, items, back: !solo };
   }
 
@@ -2245,13 +2603,17 @@
     const { info, items, back } = menuItems();
     $('menuInfo').textContent = info;
     $('menuBack').hidden = !back;
-    $('actions').innerHTML = items.map((it, k) =>
-      `<button class="act${it.good ? ' good' : ''}" data-c="${it.c}" style="--d: ${k}"${it.off ? ' disabled' : ''}><span class="key">${(k + 1) % 10}</span><span class="lbl">${it.label}</span>${it.sub ? `<small>${it.sub}</small>` : ''}</button>`).join('');
+    // 어려움은 버튼 아래 설명과 잘 맞는 기술 강조를 감춘다. 흐린 버튼이 왜 안 되는지는 그대로 적는다
+    const plain = !hints();
+    $('actions').innerHTML = items.map((it, k) => {
+      const sub = plain && !it.off ? '' : it.sub;
+      return `<button class="act${it.good && !plain ? ' good' : ''}${it.mine ? ' mine' : ''}" data-c="${it.c}" style="--d: ${k}"${it.off ? ' disabled' : ''}><span class="key">${(k + 1) % 10}</span><span class="lbl">${it.label}</span>${sub ? `<small>${sub}</small>` : ''}</button>`;
+    }).join('');
   }
 
   function press(c) {
     if (busy || !m || m.over) return;
-    if (c === 'back') menu = null;
+    if (c === 'back') menu = menu && menu.startsWith('throw:') ? 'throw' : null;
     else if (c.startsWith('menu:')) menu = c.slice(5);
     else return choose(c);
     renderActions();
@@ -2316,6 +2678,7 @@
     $('continueBtn').textContent = { next: `${J.ROUNDS[career.round]} 경기로`, reward: 'AP 보상 받기', out: '결과 보기', end: '엔딩 보기' }[nextStep];
     freshShido = [false, false];
     freshWaza = [false, false];
+    freshYuko = [false, false];
     $('resultBoard').innerHTML = hudSide(0) + hudSide(1);
     show('result');
   }
@@ -2356,7 +2719,7 @@
 
   $('restartBtn').onclick = () => {
     career = null;
-    openCreate();
+    openSetup(); // 새로 시작과 같이 난이도와 키부터 고른다
   };
 
   // ---- 가이드 ----
@@ -2441,17 +2804,23 @@
       <p class="lead">기술마다 상대 무게가 쏠려 있어야 하는 곳이 다르다. 기술을 누르면 위에서 시연한다.</p>
       <p class="muted">그림의 파란 곳이 기술이 노리는 무게 위치다. 점선 고리가 있으면 상대가 발을 옮기는 중이어야 한다. 그림은 오른쪽 잡기 기준이라 소매 쪽이 오른쪽이다. 왼쪽 잡기면 그림의 좌우가 바뀐다.</p>
       ${SIDE_NOTE}
-      ${Object.entries(J.TECHS).map(([k, t]) => {
+      ${Object.entries(J.TECHS).map(([k, t], n, all) => {
         const len = Math.hypot(...t.dir);
+        const head = n === 0 || all[n - 1][1].group !== t.group ? `<h3>${J.GROUPS[t.group]}</h3>` : '';
         const traits = [
           `체력 ${t.cost}`,
           t.sweep ? '스피드로 건다' : '기술로 건다',
           `실패하면 ${t.risk >= 0.4 ? '크게' : t.risk >= 0.3 ? '조금' : '적게'} 쏠림`,
           t.ippon >= 0.1 ? '한판이 잘 나옴' : t.ippon <= -0.1 ? '한판이 드묾' : '',
           t.oneHand ? '잡기 우위 없이도 한 손으로 건다' : '',
-          t.hand ? '손기술이라 틀어잡은 채로는 못 건다' : '',
+          t.noCross ? '틀어잡은 채로는 못 건다' : '',
+          t.tall ? '상대보다 키가 크면 잘 들어간다' : '',
+          t.under ? '상대가 나보다 크면 잘 들어간다' : '',
+          t.cross ? '엇잡기에서 잘 들어간다' : '',
+          t.low ? '자세를 낮춘 상대에게도 통한다' : '',
+          t.sutemi ? '실패하면 떨어져 다시 시작한다' : '',
         ].filter(Boolean).join(', ');
-        return `<div class="tcard" role="button" tabindex="0" data-tech="${k}" aria-pressed="${k === guideTech}">${weightSVG(null, 2, 72, { x: t.dir[0] / len, y: t.dir[1] / len, step: !!t.sweep }, true)}
+        return `${head}<div class="tcard" role="button" tabindex="0" data-tech="${k}" aria-pressed="${k === guideTech}">${weightSVG(null, 2, 72, { x: t.dir[0] / len, y: t.dir[1] / len, step: !!t.sweep }, true)}
           <div><strong>${t.name}</strong>${TECH_ALIAS[k] ? ` <span class="muted">${TECH_ALIAS[k]}</span>` : ''}
           <p>${TECH_DESC[k]}</p><p class="muted">필요한 무게: ${J.needText(k)}. ${traits}.</p></div></div>`;
       }).join('')}`, mountTech],
@@ -2471,18 +2840,29 @@
       <p>틀어잡기, 외깃잡기, 소매만 잡기는 공격용이다. 잡은 채 방어나 되치기를 하면 지도를 받는다. 실제 IJF 규정도 소매와 깃을 함께 잡는 정상 잡기가 아니면 잡은 뒤 바로 공격해야 한다.</p>`],
 
     rules: ['규칙', () => `
+      <h3>점수</h3>
+      ${table(['점수', '설명'], [
+        ['한판', '등으로 크게 메치면 바로 이긴다.'],
+        ['절반', '한판에 조금 못 미치게 메쳤다. 2개면 이긴다.'],
+        ['유효', '엉덩이나 옆으로 떨어뜨렸다. 여러 개를 세지만 절반이 되지 않고, 아무리 많아도 절반 하나를 이기지 못한다.'],
+        [`${J.TURNS}턴이 끝나면`, '절반이 많은 쪽이 이긴다. 같으면 유효가 많은 쪽이 이긴다. 둘 다 같으면 골든스코어다. 지도 수로는 가리지 않는다.'],
+        ['골든스코어', '유효, 절반, 한판 가운데 무엇이든 먼저 내는 쪽이 이긴다.'],
+      ])}
+      <p>무게가 잘 맞고 기술이 좋을수록 한판과 절반이 잘 나온다. 실제 IJF 규정(2026-01-21판)도 유효를 여러 개 세지만 절반으로 합치지 않는다.</p>
       <h3>지도</h3>
       ${table(['받는 경우', '설명'], [
-        ['공격하지 않음', `기술이나 연결기술을 쓰지 않은 턴이 ${J.IDLE_LIMIT}번 이어지면 지도다. 무너뜨리기만 하고 걸지 않은 턴도 센다.`],
+        ['공격하지 않음', `기술이나 연결기술을 쓰지 않은 턴이 ${J.IDLE_LIMIT}번 쌓이면 지도다. 잡기 우위를 잡은 턴과 무너뜨린 턴은 공격 준비라 세지 않는다. 대신 잡은 뒤 공격 제한이 따로 센다.`],
+        ['잡은 뒤 공격하지 않음', `잡기 우위를 쥔 다음 턴부터 기술을 걸 때까지 턴을 센다. 쉬움 ${J.LEVELS.easy.grip}턴, 보통 ${J.LEVELS.normal.grip}턴, 어려움 ${J.LEVELS.hard.grip}턴을 넘기면 지도다. 무너뜨린 턴도 센다.`],
         ['잡기를 방어에 씀', '틀어잡기, 외깃잡기, 소매만 잡기를 쥔 채 방어나 되치기를 하면 지도다.'],
+        ['위장 공격', '무게가 실리지 않은 쪽으로 기술을 걸다 실패하면 위장 공격 지도를 받을 수 있다. 덜 무너진 상대에게 걸수록 잘 받는다(최대 40%). 누우면서 메치기는 누워 버리므로 무게가 거의 실리지 않은 상대에게 걸면 늘 지도다. IJF 규정은 상대 균형을 무너뜨리지 않은 공격과 메칠 가능성이 없는 공격을 위장 공격으로 본다.'],
         ['지도 3개', '반칙패로 진다.'],
       ])}
       ${list([
-        `점수판의 "지도까지"가 남은 턴이다. 공격하거나 상대 공격을 막아 내면 ${J.IDLE_LIMIT}으로 돌아간다.`,
+        `점수판의 "지도까지"는 두 카운트 가운데 먼저 끝나는 쪽의 남은 턴이다. 공격하거나 상대 공격을 막아 내면 돌아간다.`,
         '잡기 우위를 잡은 턴과 서로 떨어져 있던 턴은 세지 않는다.',
       ], 'ul')}
       <h3>실제 규정과 비교</h3>
-      <p>실제 IJF 규정은 정상 잡기를 잡은 뒤 30초 안에 공격해야 하고, 무너뜨리기만으로는 공격으로 치지 않는다. 이 게임의 ${J.TURNS}턴을 4분 경기로 보면 1턴은 약 30초다. 게임은 무너뜨린 뒤 거는 흐름을 살리려고 ${J.IDLE_LIMIT}턴까지 봐준다.</p>
+      <p>실제 IJF 규정(2026-01-21판)은 정상 잡기(소매와 깃)를 잡은 뒤 공격할 때까지 45초를 준다. 당기거나 미는 것은 공격 준비라서 그동안에도 시간이 흐른다. 이 게임의 ${J.TURNS}턴을 4분 경기로 보면 1턴은 약 30초다. 45초는 1턴과 2턴 사이라, 어려움은 걸지 않은 턴을 1턴까지 봐주고 2턴째에 지도를 준다. 쉬움과 보통은 더 봐준다.</p>
       <h3>간파</h3>
       <p>간파를 쓰면 다음 턴에 상대가 먼저 고르고, 나는 그걸 보고 고른다. 경기당 한 번 쓸 수 있다. 지능 ${J.UNLOCK.read}부터 열린다.</p>
       <h3>체력</h3>
@@ -2499,6 +2879,10 @@
       <h3>대회</h3>
       <div class="track">${trackHTML({ week: 0, results: [] })}</div>
       <p>대회마다 ${J.ROUNDS.join(', ')}을 치른다. 결승에 오르면 AP ${J.REWARD_AP}을 받고, 오르지 못하면 처음부터 다시 시작한다.</p>
+      <h3>난이도</h3>
+      ${table(['난이도', '컴퓨터 상대'], Object.keys(J.LEVELS).map((k) => [J.LEVELS[k].name, LEVEL_DESC[k].replace(/^[^.]+\. /, '')]))}
+      <h3>키</h3>
+      <p>선수 만들기에서 ${J.HEIGHT.min}~${J.HEIGHT.max}cm 사이로 고른다. 효과는 두 선수의 키 차이로 정한다. ${HEIGHT_DESC}</p>
       <h3>지능으로 열리는 것</h3>
       ${table(['지능', '열리는 것'], [
         ['1', `${['grip', 'kuzushi', 'throw', 'block', 'break'].map((a) => J.NAME[a]).join(', ')}. 상대 무게는 앞뒤만 보인다`],
@@ -2591,10 +2975,10 @@
           onRun: (t) => (an.ref = { ...makeAnim('refStand', 0), seq: [['refStand', 140], ['refIppon', 160], ['refIppon', 1300]], start: t + land + 150, since: t + land + 150, until: t + land + 1750, flips: [[0, true]], x: 67 }),
         });
       },
-      extra: () => `<div class="rules">${[['한판', '바로 이긴다'], ['절반 2개', '이긴다'], [`${J.TURNS}턴이 끝나면`, '절반이 많은 쪽이 이긴다. 같으면 골든스코어'], ['지도 3개', '반칙패로 진다']]
+      extra: () => `<div class="rules">${[['한판', '바로 이긴다'], ['절반 2개', '이긴다'], ['유효', '여러 개를 세지만 절반이 되지 않는다'], [`${J.TURNS}턴이 끝나면`, '절반이 많은 쪽, 같으면 유효가 많은 쪽이 이긴다'], ['지도 3개', '반칙패로 진다']]
         .map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join('')}</div>`,
       lines: [
-        `공격하지 않은 턴이 ${J.IDLE_LIMIT}번 이어지면 지도를 받는다. 무너뜨리기만 하고 걸지 않은 턴도 센다.`,
+        `공격하지 않은 턴이 ${J.IDLE_LIMIT}번 쌓이면 지도를 받는다. 잡기 우위를 쥐면 난이도에 따라 1~3턴 안에 걸어야 한다.`,
         '틀어잡기, 외깃잡기, 소매만 잡기를 쥔 채 방어나 되치기를 해도 지도다.',
       ],
     },
@@ -2611,7 +2995,7 @@
     {
       title: '경기 화면 보는 법',
       figure: () => `<div class="wire">${[
-        ['w-hud', '점수판', '왼쪽이 나(흰 도복), 오른쪽이 상대(파란 도복)다. 체력, 절반, 지도 카드, 지도까지 남은 턴'],
+        ['w-hud', '점수판', '왼쪽이 나(흰 도복), 오른쪽이 상대(파란 도복)다. 체력, 절반, 유효, 지도 카드, 지도까지 남은 턴'],
         ['w-scene', '경기 장면', '두 선수의 움직임과 심판 선언'],
         ['w-wt', '무게 그림', '위에서 본 두 발. 고리가 있으면 발을 옮기는 중'],
         ['w-feed', '이야기 칸', '두 선수가 고른 것, 결과, 기회와 위험 알림, 읽기 힌트'],
