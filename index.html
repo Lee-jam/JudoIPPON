@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e1117">
-<title>유도 선수 키우기</title>
+<title>유도 한판!</title>
 <style>
   :root {
     /* 화면 */
@@ -176,8 +176,19 @@
   .title-text > :first-child { margin-top: auto; }
   .title-text > :last-child { margin-bottom: auto; }
   .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--accent-ink); }
-  #title h1 { font-size: 34px; font-weight: 900; line-height: 1.15; letter-spacing: -0.01em; }
-  #title .title-text .sub { font-size: 14px; line-height: 1.6; }
+  /* 시작 화면 로고. 유도는 자연스럽게 올라오고, 한과 판은 위에서 차례로 내리찍히며 화면이 흔들린다(사용자 요청, 2026-12-01).
+     --px는 도트 하나의 화면 픽셀 수이고 fitLogo가 폭에 맞춰 정한다 */
+  .logo { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--px, 4) * 2px); }
+  .logo-main { display: flex; align-items: flex-end; }
+  .logo canvas { image-rendering: pixelated; }
+  .logo .han { margin-left: calc(var(--px, 4) * 4px); transform-origin: 50% 80%; }
+  .logo .pan { margin-left: calc(var(--px, 4) * 1px); transform-origin: 50% 80%; }
+  #title.in .logo .yudo { animation: rise 0.5s var(--ease) 0.15s both; }
+  #title.in .logo .han { animation: slam 0.32s ease-in 0.7s both; }
+  #title.in .logo .pan { animation: slam 0.32s ease-in 1.1s both; }
+  #title.in .logo-sub { animation: rise 0.45s var(--ease) 1.5s both; }
+  #title.in .stage { animation: rise 0.42s var(--ease) both, shake 0.28s linear 0.88s, shake-big 0.36s linear 1.28s; }
+  @keyframes slam { 0% { opacity: 0; transform: scale(3.2); } 55% { opacity: 1; transform: scale(0.9); filter: brightness(1.8); } 75% { transform: scale(1.06); filter: none; } 100% { transform: none; } }
 
   /* 선수 만들기: 이름, 주특기 9개, 어빌리티 5개를 한 화면에 */
   .name-in { display: block; width: 100%; font: inherit; font-size: 20px; font-weight: 800; color: var(--text); background: transparent; border: 0; border-bottom: 2px solid var(--line-strong); border-radius: 0; padding: 0 0 1px; transition: border-color 0.2s; }
@@ -480,8 +491,10 @@
     <div class="stage grow rise"><canvas id="titleStage" data-rows="46" aria-label="기술을 주고받는 두 선수"></canvas>
       <div class="title-text">
         <p class="eyebrow rise" style="--d: 1">12주 육성, 턴제 심리전</p>
-        <h1 class="rise" style="--d: 2">유도 선수 키우기</h1>
-        <p class="sub rise" style="--d: 3">선수를 키워 지역 대회, 전국 대회, 세계 대회에 나간다. 대회에서 결승에 오르지 못하면 처음부터 다시 시작한다. 진행은 이 브라우저에 자동으로 저장된다.</p>
+        <h1 id="logo" class="logo" aria-label="유도 한판! Judo IPPON!">
+          <span class="logo-main"><canvas class="yudo" aria-hidden="true"></canvas><canvas class="han" aria-hidden="true"></canvas><canvas class="pan" aria-hidden="true"></canvas></span>
+          <canvas class="logo-sub" aria-hidden="true"></canvas>
+        </h1>
       </div>
     </div>
     <div class="foot col rise" style="--d: 4">
@@ -1856,7 +1869,11 @@
     Object.assign(canvas.style, { width: `${W * unit}px`, height: `${H * unit}px` });
     box.style.setProperty('--wall', `${Math.max(0, arenaTop(H)) * unit}px`); // 시작 화면 제목이 이 높이 안에 놓인다
   }
-  const fitAll = () => document.querySelectorAll('.stage canvas').forEach(fitStage);
+  // 무대 캔버스만 맞춘다. 시작 화면 무대 안의 로고 캔버스는 fitLogo가 맞춘다
+  const fitAll = () => {
+    document.querySelectorAll('.stage > canvas').forEach(fitStage);
+    fitLogo();
+  };
   addEventListener('resize', fitAll);
 
   // ---- 시연 ----
@@ -1877,6 +1894,97 @@
   const titleAnims = [makeAnim('gripF', 0), makeAnim('grip', Math.PI)];
   titleAnims.demo = { next: 0, pick: () => TECH_KEYS.filter((k) => k !== titleAnims.demo.k)[Math.floor(Math.random() * (TECH_KEYS.length - 1))] };
   scenes.set($('titleStage'), titleAnims);
+
+  // ---- 시작 화면 로고: 유도 한판! Judo IPPON! ----
+  // 도트 글자. '#'가 칠할 칸이다. 직접 찍은 글자라 기기 글꼴과 상관없이 똑같이 보인다. 한글은 16줄, 영문은 7줄이다
+  const HAN_FONT = {
+    유: ['......####......', '....########....', '...###....###...', '...##......##...', '...###....###...', '....########....', '......####......', '................',
+      '################', '################', '....##....##....', '....##....##....', '....##....##....', '....##....##....', '....##....##....', '....##....##....'],
+    도: ['..############..', '..############..', '..##............', '..##............', '..##............', '..##............', '..############..', '..############..',
+      '................', '................', '.......##.......', '.......##.......', '.......##.......', '.......##.......', '################', '################'],
+    한: ['....###....##...', '.########..##...', '.########..##...', '..######...####.', '.##....##..####.', '.##....##..##...', '..######...##...', '...........##...',
+      '...........##...', '................', '..##............', '..##............', '..##............', '..##............', '..############..', '..############..'],
+    판: ['.########..##...', '.########..##...', '..##..##...##...', '..##..##...####.', '..##..##...####.', '..##..##...##...', '.########..##...', '.########..##...',
+      '...........##...', '................', '..##............', '..##............', '..##............', '..##............', '..############..', '..############..'],
+    '!': ['##', '##', '##', '##', '##', '##', '##', '##', '##', '##', '##', '..', '..', '..', '##', '##'],
+  };
+  const LAT_FONT = {
+    J: ['..###', '...#.', '...#.', '...#.', '#..#.', '#..#.', '.##..'],
+    u: ['.....', '.....', '#...#', '#...#', '#...#', '#..##', '.##.#'],
+    d: ['....#', '....#', '.####', '#...#', '#...#', '#...#', '.####'],
+    o: ['.....', '.....', '.###.', '#...#', '#...#', '#...#', '.###.'],
+    I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
+    P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
+    O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
+    N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
+    '!': ['#', '#', '#', '#', '#', '.', '#'],
+    ' ': ['.', '.', '.', '.', '.', '.', '.'],
+  };
+  // 글자를 gap칸씩 띄워 놓고, 바깥 1칸 외곽선과 아래로 drop칸 그림자를 둘러 1칸 = 1픽셀로 그린다. 윗절반은 fill, 아랫절반은 shade로 칠한다
+  function drawPixelWord(canvas, text, font, gap, c) {
+    const chars = [...text];
+    const h = font[chars[0]].length;
+    const on = new Set();
+    let x0 = 0;
+    for (const ch of chars) {
+      font[ch].forEach((row, y) => [...row].forEach((v, x) => v === '#' && on.add(`${x0 + x},${y}`)));
+      x0 += font[ch][0].length + gap;
+    }
+    const w = x0 - gap;
+    const edge = new Set();
+    for (const k of on) {
+      const [x, y] = k.split(',').map(Number);
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) edge.add(`${x + dx},${y + dy}`);
+    }
+    Object.assign(canvas, { width: w + 2, height: h + 2 + c.drop });
+    // 글자 바깥 칸: 캔버스 가장자리에서 외곽선을 넘지 않고 닿는 빈칸. 그림자는 여기에만 칠해 ㅇ, ㄷ 안쪽 구멍에는 들어가지 않게 한다
+    const outside = new Set();
+    const todo = [];
+    for (let x = -1; x <= w; x++) todo.push([x, -1], [x, h + c.drop]);
+    for (let y = -1; y <= h + c.drop; y++) todo.push([-1, y], [w, y]);
+    while (todo.length) {
+      const [x, y] = todo.pop();
+      const k = `${x},${y}`;
+      if (x < -1 || x > w || y < -1 || y > h + c.drop || outside.has(k) || edge.has(k)) continue;
+      outside.add(k);
+      todo.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+    }
+    const ctx = canvas.getContext('2d');
+    const paint = (set, color, oy = 0) => {
+      for (const k of set) {
+        const [x, y] = k.split(',').map(Number);
+        if (oy && !outside.has(`${x},${y + oy}`)) continue;
+        ctx.fillStyle = typeof color === 'function' ? color(y) : color;
+        ctx.fillRect(x + 1, y + 1 + oy, 1, 1);
+      }
+    };
+    for (let d = c.drop; d > 0; d--) paint(edge, c.dropCol, d);
+    paint(edge, c.line);
+    paint(on, (y) => (y < h / 2 ? c.fill : c.shade));
+  }
+  {
+    const L = $('logo');
+    const line = css('--press');
+    const gold = { fill: css('--shido'), shade: css('--warn'), line, drop: 2, dropCol: css('--mat-edge') };
+    drawPixelWord(L.querySelector('.yudo'), '유도', HAN_FONT, 2, { fill: css('--gi-white'), shade: css('--gi-white-shade'), line, drop: 2, dropCol: css('--gi-blue-deep') });
+    drawPixelWord(L.querySelector('.han'), '한', HAN_FONT, 2, gold);
+    drawPixelWord(L.querySelector('.pan'), '판!', HAN_FONT, 1, gold);
+    drawPixelWord(L.querySelector('.logo-sub'), 'Judo IPPON!', LAT_FONT, 1, { fill: css('--accent-hi'), shade: css('--accent'), line, drop: 1, dropCol: css('--accent-lo') });
+  }
+  // 도트 하나를 정수 픽셀로 키운다. 로고 첫 줄이 화면 폭에 들어가는 가장 큰 값(2~5)이고, 부제는 한 단계 작게 그린다
+  function fitLogo() {
+    const L = $('logo');
+    const w = L.parentElement.clientWidth - 40; // 시작 화면 글 영역의 양옆 여백
+    if (w <= 0) return;
+    const [yudo, han, pan] = L.querySelectorAll('.logo-main canvas');
+    const dots = yudo.width + 4 + han.width + 1 + pan.width; // 사이 간격은 CSS margin과 같은 칸 수
+    const px = Math.max(2, Math.min(5, Math.floor(w / dots)));
+    L.style.setProperty('--px', px);
+    for (const cv of L.querySelectorAll('canvas')) {
+      const k = cv.classList.contains('logo-sub') ? Math.max(2, px - 1) : px;
+      Object.assign(cv.style, { width: `${cv.width * k}px`, height: `${cv.height * k}px` });
+    }
+  }
 
   function showTitle() {
     const saved = load();
